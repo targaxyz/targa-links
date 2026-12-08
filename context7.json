@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "targa-links",
+  "description": "Find every link in a Telegram message in Python, including hidden ones (text_link entities, inline buttons, spaced-out t.me links), classify invite/bot/mini app/username/web links, and build add-to-group links.",
+  "folders": [],
+  "excludeFolders": ["tests", "scripts"],
+  "excludeFiles": ["src/targa_links/tlds.json"],
+  "rules": [
+    "Import as `import targa_links as tl`.",
+    "Pass the whole message to tl.extract(message), not message.text: hidden links and buttons live outside the text.",
+    "tl.extract accepts Bot API dicts and aiogram or python-telegram-bot Message objects directly.",
+    "Use link.kind for what a link is and link.source for where it was found; link.deceptive flags words that read as a different link.",
+    "tl.add_to_group_link takes right names from tl.ADMIN_RIGHTS (Telegram's names, e.g. restrict_members, not ban_users)."
+  ]
+}

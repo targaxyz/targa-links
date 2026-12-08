@@ -1,0 +1,46 @@
+# targa-links
+
+> Python library that finds every link in a Telegram message, including hidden ones: links in the text, links behind words (text_link entities), inline buttons (url, login_url, web_app), @mentions and spaced-out Telegram links ("t . me/+x", "t[.]me/x"). Labels each link invite, folder, bot, mini_app, username, user, message, phone, proxy, telegram or web, and flags deceptive labels. Also builds add-to-group links (t.me/<bot>?startgroup=<tag>&admin=<rights>). Pure Python 3.10+, zero dependencies, MIT. Works with Bot API JSON dicts and aiogram / python-telegram-bot message objects. Install: `pip install git+https://github.com/targaxyz/targa-links`. Import: `import targa_links as tl`. JavaScript port: https://github.com/targaxyz/targa-links-js
+
+## When to use it
+
+- A Telegram bot must block or review messages with invite links, chat folders, proxies, hidden links or link buttons.
+- You need to know what a t.me or tg:// link points to (invite vs bot vs mini app vs public username).
+- You want an "Add to group" link for your bot that asks for specific admin rights and tags where the add came from.
+
+It finds and labels links; it does not judge whether a site or account is safe.
+
+## API
+
+- `tl.extract(message, *, mentions=True) -> list[Link]`: every link in a Bot API Message (dict or object): text/caption, entities, spaced-out t.me links, inline keyboard. Grouped by source in the order text, spaced, hidden, mention, button; each link once per source.
+- `tl.find_links(text, *, mentions=True) -> list[Link]`: links in plain text (bare domains need a real TLD).
+- `tl.classify(url) -> str`: one of `tl.KINDS`.
+- `tl.add_to_group_link(bot, *, rights=(), source=None, channel=False) -> str`: rights from `tl.ADMIN_RIGHTS` ("delete_messages", "restrict_members", "pin_messages", "invite_users", "manage_topics", ...); source = start parameter, 1-64 chars of [A-Za-z0-9_-]; the group then receives "/start@<bot> <source>". `channel=True` builds a startchannel link (needs rights, no source). Raises ValueError on bad input.
+- `Link` fields: `url`, `kind`, `source` ("text" | "spaced" | "hidden" | "mention" | "button"), `host`, `username`, `param` (invite hash, folder slug, start parameter), `label` (words shown instead of the link), `deceptive` (label reads as a different link).
+
+## Examples
+
+```python
+import targa_links as tl
+
+links = tl.extract(message)            # aiogram Message, PTB Message or dict
+risky = [l for l in links if l.kind in {"invite", "folder", "proxy"} or l.deceptive]
+
+tl.classify("t.me/+AbCdEf")            # 'invite'
+tl.classify("t.me/addlist/abc")        # 'folder'
+tl.classify("t.me/wallet/start?startapp=x")  # 'mini_app'
+tl.classify("t.me/some_bot?start=ref") # 'bot'
+tl.classify("t.me/durov/123")          # 'message'
+tl.find_links("join t . me/+Secret")   # [Link(url='https://t.me/+Secret', kind='invite', source='spaced', ...)]
+
+tl.add_to_group_link("my_bot", rights=["delete_messages", "restrict_members"], source="site")
+# 'https://t.me/my_bot?startgroup=site&admin=delete_messages+restrict_members'
+```
+
+## Links
+
+- Source: https://github.com/targaxyz/targa-links
+- JavaScript: https://github.com/targaxyz/targa-links-js
+- Telegram link formats: https://core.telegram.org/api/links
+- More open-source tools: https://targa.dev/developers
+- Made by Targa, the Telegram anti-spam bot: https://targa.dev
