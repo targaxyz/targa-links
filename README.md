@@ -29,7 +29,7 @@ JavaScript port with the same behaviour: [targa-links-js](https://github.com/tar
 ## Install
 
 ```sh
-pip install git+https://github.com/targaxyz/targa-links
+pip install targa-links
 ```
 
 ## Example

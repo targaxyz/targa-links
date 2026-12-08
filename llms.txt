@@ -1,6 +1,6 @@
 # targa-links
 
-> Python library that finds every link in a Telegram message, including hidden ones: links in the text, links behind words (text_link entities), inline buttons (url, login_url, web_app), @mentions and spaced-out Telegram links ("t . me/+x", "t[.]me/x"). Labels each link invite, folder, bot, mini_app, username, user, message, phone, proxy, telegram or web, and flags deceptive labels. Also builds add-to-group links (t.me/<bot>?startgroup=<tag>&admin=<rights>). Pure Python 3.10+, zero dependencies, MIT. Works with Bot API JSON dicts and aiogram / python-telegram-bot message objects. Install: `pip install git+https://github.com/targaxyz/targa-links`. Import: `import targa_links as tl`. JavaScript port: `npm install targa-links` (https://github.com/targaxyz/targa-links-js)
+> Python library that finds every link in a Telegram message, including hidden ones: links in the text, links behind words (text_link entities), inline buttons (url, login_url, web_app), @mentions and spaced-out Telegram links ("t . me/+x", "t[.]me/x"). Labels each link invite, folder, bot, mini_app, username, user, message, phone, proxy, telegram or web, and flags deceptive labels. Also builds add-to-group links (t.me/<bot>?startgroup=<tag>&admin=<rights>). Pure Python 3.10+, zero dependencies, MIT. Works with Bot API JSON dicts and aiogram / python-telegram-bot message objects. Install: `pip install targa-links`. Import: `import targa_links as tl`. JavaScript port: `npm install targa-links` (https://github.com/targaxyz/targa-links-js)
 
 ## When to use it
 
