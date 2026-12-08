@@ -23,7 +23,8 @@ Bot API message and returns every link with what it is and where it was:
   the admin rights it needs and a tag that tells you where the add came from.
 
 Zero dependencies, Python 3.10 and up, fully typed. Works with the JSON from
-the Bot API and with aiogram and python-telegram-bot message objects.
+the Bot API and with aiogram and python-telegram-bot message objects. A
+JavaScript port with the same behaviour: [targa-links-js](https://github.com/targaxyz/targa-links-js).
 
 ## Install
 
@@ -69,8 +70,8 @@ up so it is not clickable), `"hidden"` (behind other words), `"mention"` or
 
 ## In a Telegram bot
 
-Delete messages from new members that carry an invite, a folder or a hidden
-link. With [aiogram](https://aiogram.dev):
+Delete messages that carry an invite, a folder, a proxy or a deceptive link.
+With [aiogram](https://aiogram.dev):
 
 ```python
 import targa_links as tl
@@ -81,8 +82,7 @@ RISKY = {"invite", "folder", "proxy"}
 
 @router.message()
 async def screen(message):
-    links = tl.extract(message)
-    if any(link.kind in RISKY or link.source in ("spaced", "hidden") and link.kind != "web" or link.deceptive for link in links):
+    if any(link.kind in RISKY or link.deceptive for link in tl.extract(message)):
         await message.delete()
 ```
 

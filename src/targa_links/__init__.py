@@ -29,7 +29,7 @@ __all__ = [
     "add_to_group_link",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 KINDS = ("invite", "folder", "bot", "mini_app", "username", "user", "message", "phone", "proxy", "telegram", "web")
 """What a link points to. See :func:`classify`."""
@@ -87,6 +87,7 @@ _RESERVED = frozenset(
 )  # fmt: skip
 
 _USERNAME = re.compile(r"[A-Za-z][A-Za-z0-9_]{3,31}")
+_DIGITS = re.compile(r"[0-9]+")
 _PARTS = re.compile(r"^([A-Za-z][A-Za-z0-9+.\-]*):(?://([^/?#]*))?([^?#]*)(?:\?([^#]*))?")
 
 
@@ -107,7 +108,7 @@ def _parse(url: str) -> tuple[str, str, list[str], dict[str, str]]:
     scheme = m.group(1).lower()
     authority = m.group(2) or ""
     host = authority.rpartition("@")[2]
-    host = re.sub(r":\d*$", "", host).lower().rstrip(".")
+    host = re.sub(r":[0-9]*$", "", host).lower().rstrip(".")
     path = m.group(3)
     if scheme == "tg" and not m.group(2) and path and "/" not in path:
         host, path = path.lower(), ""  # tg:resolve?domain=...
@@ -130,7 +131,7 @@ def _telegram_host(host: str) -> tuple[bool, str | None]:
 
 def _username_kind(username: str, rest: list[str], q: dict[str, str]) -> tuple[str, str | None]:
     if rest:
-        if rest[0].isdigit() or rest[0] == "s":
+        if _DIGITS.fullmatch(rest[0]) or rest[0] == "s":
             return "message", None
         return "mini_app", q.get("startapp")  # t.me/<bot>/<app>
     if "startapp" in q:
@@ -163,7 +164,7 @@ def _classify(url: str) -> tuple[str, str, str | None, str | None]:
     first = seg[0]
     if first.startswith("+"):
         rest = first[1:]
-        if rest.isdigit():
+        if _DIGITS.fullmatch(rest):
             return "phone", host, None, rest
         return "invite", host, None, rest or None
     low = first.lower()
@@ -260,7 +261,7 @@ _LABEL = r"[^\W_](?:[^\W_]|-){0,62}"
 _URL = re.compile(
     r"(?<![\w@./:\-])"
     r"(?:(?:https?|tg|ton)://|tg:(?=[A-Za-z]))[^\s<>\"]+"
-    rf"|(?<![\w@./:\-])(?:{_LABEL}\.)+{_LABEL}(?::\d{{1,5}})?(?:[/?#][^\s<>\"]*)?",
+    rf"|(?<![\w@./:\-])(?:{_LABEL}\.)+{_LABEL}(?::[0-9]{{1,5}})?(?:[/?#][^\s<>\"]*)?",
     re.IGNORECASE,
 )
 _HOST = re.compile(rf"^(?:{_LABEL}\.)+({_LABEL})")
