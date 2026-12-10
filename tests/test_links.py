@@ -1,3 +1,4 @@
+import time
 from enum import Enum
 from types import SimpleNamespace as NS
 
@@ -210,3 +211,61 @@ def test_built_link_reads_back_as_a_bot():
 
 def test_admin_rights_are_unique():
     assert len(set(tl.ADMIN_RIGHTS)) == len(tl.ADMIN_RIGHTS) == 17
+
+
+@pytest.mark.parametrize(
+    "url, kind, host",
+    [
+        # Browsers read "\" as "/" in http(s) URLs: this opens evil.com.
+        ("https://evil.com\\@t.me/durov", "web", "evil.com"),
+        ("https://evil.com\\t.me/durov", "web", "evil.com"),
+        # Hosts as a browser opens them: percent-decoded, fullwidth folded.
+        ("https://t%2Eme/+AbCdEf", "invite", "t.me"),
+        ("https://ｔ.ｍｅ/+AbCdEf", "invite", "t.me"),
+        ("https://t。me/+AbCdEf", "invite", "t.me"),
+        ("https://t.me。/durov", "username", "t.me"),
+        # Missing or extra slashes after a special scheme still lead to the host.
+        ("https:t.me/+AbCdEf", "invite", "t.me"),
+        ("https:/t.me/+AbCdEf", "invite", "t.me"),
+        ("https:\\\\t.me/+AbCdEf", "invite", "t.me"),
+        # A backslash in the query is not a separator.
+        ("https://evil.com/?x=\\@t.me", "web", "evil.com"),
+    ],
+)
+def test_hosts_read_as_a_browser_does(url, kind, host):
+    message = {"text": "Join", "reply_markup": {"inline_keyboard": [[{"text": "t.me/durov", "url": url}]]}}
+    (link,) = tl.extract(message)
+    assert (link.kind, link.host) == (kind, host)
+    assert tl.classify(url) == kind
+
+
+def test_backslash_link_with_telegram_label_is_deceptive():
+    message = {"text": "hi", "reply_markup": {"inline_keyboard": [[{"text": "t.me/durov", "url": "https://evil.com\\@t.me/durov"}]]}}
+    (link,) = tl.extract(message)
+    assert link.deceptive
+
+
+@pytest.mark.parametrize("text", ["tg:ıx", "tg:İx", "httpſ://t.me/durov_x"])
+def test_only_ascii_letters_count_as_ascii(text):
+    # re.IGNORECASE would let [A-Za-z] match these; the JavaScript port does not.
+    assert [link for link in tl.find_links(text) if link.source != "spaced"] == []
+
+
+def test_spaced_links_any_case():
+    urls = [link.url for link in tl.find_links("T DOT ME/scam_bot and Telegram . Dog/other_bot")]
+    assert urls == ["https://t.me/scam_bot", "https://t.me/other_bot"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "t" + " " * 1000 + "dot" + " " * 3000 + "x",
+        "t" + " " * 4000 + "x",
+        "telegram" + " " * 2000 + "[" + " " * 2000,
+        "t . me" + " " * 4000 + "x",
+    ],
+)
+def test_long_whitespace_runs_stay_fast(text):
+    start = time.perf_counter()
+    tl.find_links(text)
+    assert time.perf_counter() - start < 0.5

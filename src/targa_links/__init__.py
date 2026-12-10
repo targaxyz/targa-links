@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
@@ -29,7 +30,7 @@ __all__ = [
     "add_to_group_link",
 ]
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 KINDS = ("invite", "folder", "bot", "mini_app", "username", "user", "message", "phone", "proxy", "telegram", "web")
 """What a link points to. See :func:`classify`."""
@@ -90,6 +91,41 @@ _USERNAME = re.compile(r"[A-Za-z][A-Za-z0-9_]{3,31}")
 _DIGITS = re.compile(r"[0-9]+")
 _PARTS = re.compile(r"^([A-Za-z][A-Za-z0-9+.\-]*):(?://([^/?#]*))?([^?#]*)(?:\?([^#]*))?")
 
+# Schemes browsers parse as "special" (WHATWG URL): "\\" counts as "/", and
+# any run of slashes after "scheme:" leads to the host ("https:t.me/x").
+_SPECIAL = frozenset({"http", "https", "ws", "wss", "ftp"})
+# Label separators that host parsing (UTS #46) reads as ".".
+_DOTS = str.maketrans("\u3002\uff0e\uff61", "...")
+_PERCENT = re.compile(r"(?:%[0-9A-Fa-f]{2})+")
+
+
+def _ci(word: str) -> str:
+    """``word`` matching either case of ASCII letters only (re.IGNORECASE also
+    lets [a-z] match "ı", "İ", "ſ" and the Kelvin sign, which the JavaScript port
+    does not)."""
+    return "".join(f"[{c.upper()}{c.lower()}]" if c.isalpha() else re.escape(c) for c in word)
+
+
+def _special(url: str) -> str:
+    """``url`` as a browser reads it when its scheme is special: backslashes before
+    the query are slashes, and "https:t.me" or "https:/t.me" mean "https://t.me"."""
+    scheme, _, rest = url.partition(":")
+    cut = min((i for i in (rest.find("?"), rest.find("#")) if i >= 0), default=len(rest))
+    head = rest[:cut].replace("\\", "/").lstrip("/")
+    return f"{scheme}://{head}{rest[cut:]}"
+
+
+def _host(authority: str) -> str:
+    """The host of ``authority`` as a browser opens it: no user or port,
+    percent-decoded, fullwidth letters and dots folded (NFKC, UTS #46 dots)."""
+    host = authority.rpartition("@")[2]
+    host = re.sub(r":[0-9]*$", "", host)
+    if "%" in host:
+        host = _PERCENT.sub(lambda m: bytes.fromhex(m.group().replace("%", "")).decode("utf-8", "replace"), host)
+    if not host.isascii():
+        host = unicodedata.normalize("NFKC", host).translate(_DOTS)
+    return host.lower().rstrip(".")
+
 
 def _query(q: str | None) -> dict[str, str]:
     out: dict[str, str] = {}
@@ -106,9 +142,11 @@ def _parse(url: str) -> tuple[str, str, list[str], dict[str, str]]:
     if not m:
         return "", "", [], {}
     scheme = m.group(1).lower()
-    authority = m.group(2) or ""
-    host = authority.rpartition("@")[2]
-    host = re.sub(r":[0-9]*$", "", host).lower().rstrip(".")
+    if scheme in _SPECIAL:
+        m = _PARTS.match(_special(url))
+        if not m:
+            return "", "", [], {}
+    host = _host(m.group(2) or "")
     path = m.group(3)
     if scheme == "tg" and not m.group(2) and path and "/" not in path:
         host, path = path.lower(), ""  # tg:resolve?domain=...
@@ -260,20 +298,21 @@ def _tlds() -> frozenset[str]:
 _LABEL = r"[^\W_](?:[^\W_]|-){0,62}"
 _URL = re.compile(
     r"(?<![\w@./:\-])"
-    r"(?:(?:https?|tg|ton)://|tg:(?=[A-Za-z]))[^\s<>\"]+"
-    rf"|(?<![\w@./:\-])(?:{_LABEL}\.)+{_LABEL}(?::[0-9]{{1,5}})?(?:[/?#][^\s<>\"]*)?",
-    re.IGNORECASE,
+    rf"(?:(?:{_ci('https')}?|{_ci('tg')}|{_ci('ton')})://|{_ci('tg')}:(?=[A-Za-z]))[^\s<>\"]+"
+    rf"|(?<![\w@./:\-])(?:{_LABEL}\.)+{_LABEL}(?::[0-9]{{1,5}})?(?:[/?#][^\s<>\"]*)?"
 )
 _HOST = re.compile(rf"^(?:{_LABEL}\.)+({_LABEL})")
 _TRAILING = ".,;:!?'\"»”’>"
 _MENTION = re.compile(r"(?<![\w@/.])@([A-Za-z][A-Za-z0-9_]{3,31})(?!\w)")
 
 # Telegram links broken up so the app does not make them clickable:
-# "t . me/name", "t[.]me/name", "t(.)me/name", "telegram dot me/name".
+# "t . me/name", "t[.]me/name", "t(.)me/name", "telegram dot me/name". No two
+# whitespace runs touch, so a long run of spaces cannot make matching slow.
 _SPACED = re.compile(
-    r"(?<![\w.])(t|telegram)\s*(?:[.,·‧•∙․。．]|\[\s*\.\s*\]|\(\s*\.\s*\)|\s+dot\s+)\s*(me|dog)\b\s*/\s*"
-    r"(\+?[A-Za-z0-9_]{1,64}(?:\s*/\s*[A-Za-z0-9_]{1,64})?)",
-    re.IGNORECASE,
+    rf"(?<![\w.])({_ci('t')}|{_ci('telegram')})"
+    rf"(?:\s*(?:[.,·‧•∙․。．]|\[\s*\.\s*\]|\(\s*\.\s*\))\s*|\s+{_ci('dot')}\s+)"
+    rf"({_ci('me')}|{_ci('dog')})\b\s*/\s*"
+    r"(\+?[A-Za-z0-9_]{1,64}(?:\s*/\s*[A-Za-z0-9_]{1,64})?)"
 )
 # Invisible characters dropped before looking for spaced links.
 _INVISIBLE = dict.fromkeys(map(ord, "­͏᠎​‌‍‎‏⁠⁡⁢⁣⁤﻿"))

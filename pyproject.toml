@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "targa-links"
-version = "0.1.1"
+version = "0.1.2"
 description = "Find every link in a Telegram message, including hidden ones: text links, inline buttons, spaced-out t.me links, tg:// links; labelled invite, bot, mini app, username or web. Builds add-to-group links."
 readme = "README.md"
 requires-python = ">=3.10"
