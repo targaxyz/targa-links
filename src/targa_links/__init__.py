@@ -97,6 +97,17 @@ _SPECIAL = frozenset({"http", "https", "ws", "wss", "ftp"})
 # Label separators that host parsing (UTS #46) reads as ".".
 _DOTS = str.maketrans("\u3002\uff0e\uff61", "...")
 _PERCENT = re.compile(r"(?:%[0-9A-Fa-f]{2})+")
+# Code points host parsing drops (UTS #46 "ignored" after NFKC, as WHATWG URL
+# parsers apply it): soft hyphen, zero width space, word joiner, variation
+# selectors, Hangul fillers and the like. "t\u00ad.me" opens t.me.
+_IGNORED = re.compile(
+    "[\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b\u2060-\u2064\u206a-\u206f"
+    "\u3164\ufe00-\ufe0f\ufeff\uffa0\U0001bca0-\U0001bca3\U0001d173-\U0001d17a\U000e0100-\U000e01ef]"
+)
+# Browsers remove ASCII tab and newlines anywhere in a URL, and C0 controls
+# and spaces at either end, before parsing it.
+_TAB_NEWLINE = dict.fromkeys(map(ord, "\t\n\r"))
+_C0_SPACE = "".join(map(chr, range(0x21)))
 
 
 def _ci(word: str) -> str:
@@ -117,13 +128,14 @@ def _special(url: str) -> str:
 
 def _host(authority: str) -> str:
     """The host of ``authority`` as a browser opens it: no user or port,
-    percent-decoded, fullwidth letters and dots folded (NFKC, UTS #46 dots)."""
+    percent-decoded, fullwidth letters and dots folded (NFKC, UTS #46 dots),
+    ignored code points such as a soft hyphen dropped."""
     host = authority.rpartition("@")[2]
     host = re.sub(r":[0-9]*$", "", host)
     if "%" in host:
         host = _PERCENT.sub(lambda m: bytes.fromhex(m.group().replace("%", "")).decode("utf-8", "replace"), host)
     if not host.isascii():
-        host = unicodedata.normalize("NFKC", host).translate(_DOTS)
+        host = _IGNORED.sub("", unicodedata.normalize("NFKC", host).translate(_DOTS))
     return host.lower().rstrip(".")
 
 
@@ -136,8 +148,15 @@ def _query(q: str | None) -> dict[str, str]:
     return out
 
 
+def _clean(url: str) -> str:
+    """``url`` as a browser reads it before parsing: no C0 controls or spaces
+    at either end, no tab or newline anywhere."""
+    return url.strip(_C0_SPACE).translate(_TAB_NEWLINE)
+
+
 def _parse(url: str) -> tuple[str, str, list[str], dict[str, str]]:
     """(scheme, host, path segments, query) without decoding anything."""
+    url = _clean(url)
     m = _PARTS.match(url)
     if not m:
         return "", "", [], {}
@@ -272,7 +291,7 @@ def classify(url: str) -> str:
 
 def _absolute(url: str) -> str:
     url = url.strip()
-    return url if _PARTS.match(url) else "https://" + url
+    return url if _PARTS.match(_clean(url)) else "https://" + url
 
 
 def _make(url: str, source: str, label: str | None = None, kind: str | None = None) -> Link:
