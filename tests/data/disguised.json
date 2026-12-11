@@ -32,18 +32,18 @@
    "label": "skype_invite"
   },
   {
-   "text": "пишите сюда cheap-pills[.]com/order срочно",
-   "value": "https://cheap-pills.com/order",
+   "text": "пишите сюда cheap-pills[.]example[.]com/order срочно",
+   "value": "https://cheap-pills.example.com/order",
    "label": "web"
   },
   {
-   "text": "加我 mega-casino[.]xyz/bonus 领取奖励",
-   "value": "https://mega-casino.xyz/bonus",
+   "text": "加我 mega-casino[.]example[.]net/bonus 领取奖励",
+   "value": "https://mega-casino.example.net/bonus",
    "label": "web"
   },
   {
-   "text": "escríbeme a toptrade[.]live/signup ya",
-   "value": "https://toptrade.live/signup",
+   "text": "escríbeme a toptrade[.]example[.]net/signup ya",
+   "value": "https://toptrade.example.net/signup",
    "label": "web"
   },
   {
@@ -102,13 +102,13 @@
    "label": "web"
   },
   {
-   "text": "contact\tmy-shop{.}store/sale",
-   "value": "https://my-shop.store/sale",
+   "text": "contact\tmy-shop{.}example{.}net/sale",
+   "value": "https://my-shop.example.net/sale",
    "label": "web"
   },
   {
-   "text": "oferta » pay{.}example{.}de/rechnung «",
-   "value": "https://pay.example.de/rechnung",
+   "text": "oferta » pay{.}example{.}net/rechnung «",
+   "value": "https://pay.example.net/rechnung",
    "label": "web"
   },
   {
@@ -157,8 +157,8 @@
    "label": "web"
   },
   {
-   "text": "加我 getrich[dot]online 领取奖励",
-   "value": "https://getrich.online",
+   "text": "加我 getrich[dot]example[dot]org 领取奖励",
+   "value": "https://getrich.example.org",
    "label": "web"
   },
   {
@@ -267,8 +267,8 @@
    "label": "web"
   },
   {
-   "text": "Check this out work-from-home (dot) info/start.",
-   "value": "https://work-from-home.info/start",
+   "text": "Check this out work-from-home (dot) example (dot) org/start.",
+   "value": "https://work-from-home.example.org/start",
    "label": "web"
   },
   {
@@ -302,18 +302,18 @@
    "label": "skype_invite"
   },
   {
-   "text": "\"cheap-pills [.] com/order\"",
-   "value": "https://cheap-pills.com/order",
+   "text": "\"cheap-pills [.] example [.] com/order\"",
+   "value": "https://cheap-pills.example.com/order",
    "label": "web"
   },
   {
-   "text": "more info at mega-casino [.] xyz/bonus, thanks",
-   "value": "https://mega-casino.xyz/bonus",
+   "text": "more info at mega-casino [.] example [.] net/bonus, thanks",
+   "value": "https://mega-casino.example.net/bonus",
    "label": "web"
   },
   {
-   "text": "Hi dear, toptrade [.] live/signup",
-   "value": "https://toptrade.live/signup",
+   "text": "Hi dear, toptrade [.] example [.] net/signup",
+   "value": "https://toptrade.example.net/signup",
    "label": "web"
   },
   {
@@ -372,13 +372,13 @@
    "label": "web"
   },
   {
-   "text": "write me on hxxps://my-shop[.]store/sale asap",
-   "value": "https://my-shop.store/sale",
+   "text": "write me on hxxps://my-shop[.]example[.]net/sale asap",
+   "value": "https://my-shop.example.net/sale",
    "label": "web"
   },
   {
-   "text": "hxxps://pay[.]example[.]de/rechnung <- click",
-   "value": "https://pay.example.de/rechnung",
+   "text": "hxxps://pay[.]example[.]net/rechnung <- click",
+   "value": "https://pay.example.net/rechnung",
    "label": "web"
   },
   {
@@ -427,8 +427,8 @@
    "label": "web"
   },
   {
-   "text": "more info at hxxps[:]//getrich.online, thanks",
-   "value": "https://getrich.online",
+   "text": "more info at hxxps[:]//getrich.example.org, thanks",
+   "value": "https://getrich.example.org",
    "label": "web"
   },
   {
@@ -537,8 +537,8 @@
    "label": "web"
   },
   {
-   "text": "➡️ work-from-home . info/start ⬅️",
-   "value": "https://work-from-home.info/start",
+   "text": "➡️ work-from-home . example . org/start ⬅️",
+   "value": "https://work-from-home.example.org/start",
    "label": "web"
   },
   {
@@ -572,18 +572,18 @@
    "label": "skype_invite"
   },
   {
-   "text": "Schreib mir: cheap-pills .com/order",
-   "value": "https://cheap-pills.com/order",
+   "text": "Schreib mir: cheap-pills .example .com/order",
+   "value": "https://cheap-pills.example.com/order",
    "label": "web"
   },
   {
-   "text": "mega-casino .xyz/bonus 🔥🔥🔥",
-   "value": "https://mega-casino.xyz/bonus",
+   "text": "mega-casino .example .net/bonus 🔥🔥🔥",
+   "value": "https://mega-casino.example.net/bonus",
    "label": "web"
   },
   {
-   "text": "contact\ttoptrade .live/signup",
-   "value": "https://toptrade.live/signup",
+   "text": "contact\ttoptrade .example .net/signup",
+   "value": "https://toptrade.example.net/signup",
    "label": "web"
   },
   {
@@ -642,13 +642,13 @@
    "label": "web"
   },
   {
-   "text": "escríbeme a https : // my-shop . store/sale ya",
-   "value": "https://my-shop.store/sale",
+   "text": "escríbeme a https : // my-shop . example . net/sale ya",
+   "value": "https://my-shop.example.net/sale",
    "label": "web"
   },
   {
-   "text": "DM -> https : // pay . example . de/rechnung !!",
-   "value": "https://pay.example.de/rechnung",
+   "text": "DM -> https : // pay . example . net/rechnung !!",
+   "value": "https://pay.example.net/rechnung",
    "label": "web"
   },
   {
@@ -697,8 +697,8 @@
    "label": "web"
   },
   {
-   "text": "getrich dot online 🔥🔥🔥",
-   "value": "https://getrich.online",
+   "text": "getrich dot example dot org 🔥🔥🔥",
+   "value": "https://getrich.example.org",
    "label": "web"
   },
   {
@@ -807,8 +807,8 @@
    "label": "web"
   },
   {
-   "text": "si te interesa: ｗｏｒｋ－ｆｒｏｍ－ｈｏｍｅ．ｉｎｆｏ/start",
-   "value": "https://work-from-home.info/start",
+   "text": "si te interesa: ｗｏｒｋ－ｆｒｏｍ－ｈｏｍｅ．ｅｘａｍｐｌｅ．ｏｒｇ/start",
+   "value": "https://work-from-home.example.org/start",
    "label": "web"
   },
   {
@@ -842,18 +842,18 @@
    "label": "skype_invite"
   },
   {
-   "text": "cheap-pills．com/order",
-   "value": "https://cheap-pills.com/order",
+   "text": "cheap-pills．example．com/order",
+   "value": "https://cheap-pills.example.com/order",
    "label": "web"
   },
   {
-   "text": "join here: mega-casino．xyz/bonus",
-   "value": "https://mega-casino.xyz/bonus",
+   "text": "join here: mega-casino．example．net/bonus",
+   "value": "https://mega-casino.example.net/bonus",
    "label": "web"
   },
   {
-   "text": "write me on toptrade．live/signup asap",
-   "value": "https://toptrade.live/signup",
+   "text": "write me on toptrade．example．net/signup asap",
+   "value": "https://toptrade.example.net/signup",
    "label": "web"
   },
   {
@@ -912,13 +912,13 @@
    "label": "web"
   },
   {
-   "text": "Hi dear, my​-shop​.​store/sale",
-   "value": "https://my-shop.store/sale",
+   "text": "Hi dear, my​-shop​.​example.net/sale",
+   "value": "https://my-shop.example.net/sale",
    "label": "web"
   },
   {
-   "text": "pa​y​.​example.de/rechnung\nonly today",
-   "value": "https://pay.example.de/rechnung",
+   "text": "pa​y​.​example.net/rechnung\nonly today",
+   "value": "https://pay.example.net/rechnung",
    "label": "web"
   },
   {
@@ -967,8 +967,8 @@
    "label": "web"
   },
   {
-   "text": "join here: g­etrich.online",
-   "value": "https://getrich.online",
+   "text": "join here: g­etrich.example.org",
+   "value": "https://getrich.example.org",
    "label": "web"
   },
   {
@@ -1077,8 +1077,8 @@
    "label": "web"
   },
   {
-   "text": "お問い合わせは WORK-FROM-HOME.INFO/start まで",
-   "value": "https://work-from-home.info/start",
+   "text": "お問い合わせは WORK-FROM-HOME.EXAMPLE.ORG/start まで",
+   "value": "https://work-from-home.example.org/start",
    "label": "web"
   },
   {
@@ -1112,18 +1112,18 @@
    "label": "skype_invite"
   },
   {
-   "text": "пишите сюда www.cheap-pills.com/order срочно",
-   "value": "https://www.cheap-pills.com/order",
+   "text": "пишите сюда www.cheap-pills.example.com/order срочно",
+   "value": "https://www.cheap-pills.example.com/order",
    "label": "web"
   },
   {
-   "text": "加我 www.mega-casino.xyz/bonus 领取奖励",
-   "value": "https://www.mega-casino.xyz/bonus",
+   "text": "加我 www.mega-casino.example.net/bonus 领取奖励",
+   "value": "https://www.mega-casino.example.net/bonus",
    "label": "web"
   },
   {
-   "text": "escríbeme a www.toptrade.live/signup ya",
-   "value": "https://www.toptrade.live/signup",
+   "text": "escríbeme a www.toptrade.example.net/signup ya",
+   "value": "https://www.toptrade.example.net/signup",
    "label": "web"
   },
   {
@@ -1182,13 +1182,13 @@
    "label": "web"
   },
   {
-   "text": "contact\tmy-shop<dot>store/sale",
-   "value": "https://my-shop.store/sale",
+   "text": "contact\tmy-shop<dot>example<dot>net/sale",
+   "value": "https://my-shop.example.net/sale",
    "label": "web"
   },
   {
-   "text": "oferta » pay<dot>example<dot>de/rechnung «",
-   "value": "https://pay.example.de/rechnung",
+   "text": "oferta » pay<dot>example<dot>net/rechnung «",
+   "value": "https://pay.example.net/rechnung",
    "label": "web"
   },
   {
@@ -1237,8 +1237,8 @@
    "label": "web"
   },
   {
-   "text": "加我 getrich[.]online 领取奖励",
-   "value": "https://getrich.online",
+   "text": "加我 getrich[.]example[.]org 领取奖励",
+   "value": "https://getrich.example.org",
    "label": "web"
   },
   {
@@ -1407,8 +1407,8 @@
    "label": "web"
   },
   {
-   "text": "点击cheap-pills.com/order购买",
-   "value": "https://cheap-pills.com/order",
+   "text": "点击cheap-pills.example.com/order购买",
+   "value": "https://cheap-pills.example.com/order",
    "label": "web"
   },
   {
@@ -1447,18 +1447,18 @@
    "label": "telegram_profile"
   },
   {
-   "text": "visit www dot cheap-pills dot com",
-   "value": "https://www.cheap-pills.com",
+   "text": "visit www dot cheap-pills dot example dot com",
+   "value": "https://www.cheap-pills.example.com",
    "label": "web"
   },
   {
-   "text": "go to cheap-pills dot com/order now",
-   "value": "https://cheap-pills.com/order",
+   "text": "go to cheap-pills dot example dot com/order now",
+   "value": "https://cheap-pills.example.com/order",
    "label": "web"
   },
   {
-   "text": "my site is getrich dot com",
-   "value": "https://getrich.com",
+   "text": "my site is getrich dot example dot com",
+   "value": "https://getrich.example.com",
    "label": "web"
   },
   {

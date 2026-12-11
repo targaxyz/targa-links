@@ -81,10 +81,10 @@ field for field.
 ```python
 import targa_links as tl
 
-text = "Écrivez-nous: wa . me/15551234567 ou hxxps://discord[.]gg/AbCd, сайт ｅｘａｍｐｌｅ．ｃｏｍ"
+text = "Écrivez-nous: wa . me/15555550123 ou hxxps://discord[.]gg/AbCd, сайт ｅｘａｍｐｌｅ．ｃｏｍ"
 for f in tl.findings(text):
     print(f.label, f.value, f.confidence, text[f.span.start:f.span.end])
-# whatsapp_message https://wa.me/15551234567 high wa . me/15551234567
+# whatsapp_message https://wa.me/15555550123 high wa . me/15555550123
 # discord_invite https://discord.gg/AbCd high hxxps://discord[.]gg/AbCd
 # web https://example.com medium ｅｘａｍｐｌｅ．ｃｏｍ
 
@@ -220,4 +220,4 @@ python -m venv .venv
 
 MIT, see [LICENSE](LICENSE).
 
-Made by [Targa](https://targa.dev), the Telegram anti-spam bot that protects whole groups.
+Built and used by [Targa](https://targa.dev)

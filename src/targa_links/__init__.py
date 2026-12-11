@@ -302,7 +302,7 @@ def classify(url: str) -> str:
     - "username": a public user, group or channel (``t.me/name``).
     - "user": a user by numeric id (``tg://user?id=…``).
     - "message": a message or story (``t.me/name/123``, ``t.me/c/…``).
-    - "phone": a phone number link (``t.me/+15551234567``).
+    - "phone": a phone number link (``t.me/+15555550123``).
     - "proxy": a proxy server setting (``t.me/proxy?…``, ``t.me/socks?…``).
     - "telegram": any other Telegram link (stickers, themes, boosts, ...).
     - "web": everything else.

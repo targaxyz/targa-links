@@ -34,8 +34,8 @@ import targa_links as tl
         ("t.me/durov/s/5", "message"),
         ("t.me/c/123/45", "message"),
         ("tg://privatepost?channel=1&post=2", "message"),
-        ("t.me/+15551234567", "phone"),
-        ("tg://resolve?phone=15551234567", "phone"),
+        ("t.me/+15555550123", "phone"),
+        ("tg://resolve?phone=15555550123", "phone"),
         ("t.me/proxy?server=1.2.3.4&port=443", "proxy"),
         ("t.me/socks?server=1.2.3.4", "proxy"),
         ("t.me/addstickers/pack", "telegram"),
@@ -44,7 +44,7 @@ import targa_links as tl
         ("https://telegram.org", "web"),
         ("https://example.com/t.me/durov", "web"),
         ("https://t.me.example.com/durov", "web"),
-        ("mailto:a@b.com", "web"),
+        ("mailto:anna@example.com", "web"),
     ],
 )
 def test_classify(url, kind):
@@ -57,7 +57,7 @@ def test_find_links_in_plain_text():
     assert all(link.source == "text" for link in links)
 
 
-@pytest.mark.parametrize("text", ["file.txt", "v1.2.3", "e.g. this", "a@b.com", "user@example.com", "3.14"])
+@pytest.mark.parametrize("text", ["file.txt", "v1.2.3", "e.g. this", "anna@example.com", "user@example.com", "3.14"])
 def test_not_links(text):
     assert [link for link in tl.find_links(text) if link.source == "text"] == []
 
@@ -81,7 +81,7 @@ def test_spaced_invite():
 
 
 def test_mentions():
-    links = tl.find_links("DM @helpdesk_bot or @durov, not a@b.com or @abc")
+    links = tl.find_links("DM @helpdesk_bot or @durov, not anna@example.com or @abc")
     assert [(link.username, link.kind) for link in links] == [("helpdesk_bot", "bot"), ("durov", "username")]
     assert tl.find_links("DM @durov", mentions=False) == []
 

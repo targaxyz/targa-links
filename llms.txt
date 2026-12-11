@@ -40,8 +40,8 @@ tl.find_links("join t . me/+Secret")   # [Link(url='https://t.me/+Secret', kind=
 tl.add_to_group_link("my_bot", rights=["delete_messages", "restrict_members"], source="site")
 # 'https://t.me/my_bot?startgroup=site&admin=delete_messages+restrict_members'
 
-for f in tl.findings("wa . me/15551234567 or hxxps://discord[.]gg/AbCd"):
-    print(f.label, f.value, f.confidence)   # whatsapp_message https://wa.me/15551234567 high ...
+for f in tl.findings("wa . me/15555550123 or hxxps://discord[.]gg/AbCd"):
+    print(f.label, f.value, f.confidence)   # whatsapp_message https://wa.me/15555550123 high ...
 options = tl.FindOptions().allow("myapp.example").min_confidence(tl.Confidence.MEDIUM)
 tl.findings_with("help.myapp.example/faq", options)   # []
 tl.app_link("https://chat.whatsapp.com/AbC").handle_or_code   # 'AbC'

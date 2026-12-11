@@ -12,6 +12,7 @@ import targa_links as tl
 from targa_links import Confidence, FindingKind, FindOptions
 
 HERE = Path(__file__).parent
+DATA = HERE / "data"  # synced from targa-testdata (tools/sync.py)
 
 
 def seen(text, found):
@@ -19,28 +20,28 @@ def seen(text, found):
 
 
 def test_findings_doc_example():
-    text = "Écrivez-nous: wa . me/15551234567 ou hxxps://discord[.]gg/AbCd, сайт ｅｘａｍｐｌｅ．ｃｏｍ"
+    text = "Écrivez-nous: wa . me/15555550123 ou hxxps://discord[.]gg/AbCd, сайт ｅｘａｍｐｌｅ．ｃｏｍ"
     found = tl.findings(text)
     assert [(f.label, f.value) for f in found] == [
-        ("whatsapp_message", "https://wa.me/15551234567"),
+        ("whatsapp_message", "https://wa.me/15555550123"),
         ("discord_invite", "https://discord.gg/AbCd"),
         ("web", "https://example.com"),
     ]
     assert found[0].kind is FindingKind.LINK
-    assert found[0].span.slice(text) == "wa . me/15551234567"
+    assert found[0].span.slice(text) == "wa . me/15555550123"
     assert found[1].span.slice(text) == "hxxps://discord[.]gg/AbCd"
     assert found[2].span.slice(text) == "ｅｘａｍｐｌｅ．ｃｏｍ"
     assert found[0].has_reason("spaced") and found[1].has_reason("defanged") and found[2].has_reason("fullwidth")
     assert found[0].confidence is Confidence.HIGH
-    assert tl.findings("Fixed in main.rs, see report.pdf (v1.2.3), e.g. at 3.14. Mail me: a@b.com") == []
+    assert tl.findings("Fixed in main.rs, see report.pdf (v1.2.3), e.g. at 3.14. Mail me: anna@example.com") == []
 
 
 def test_spans_in_three_units():
-    text = "Привет 😀 пиши: t . me / +AbC-dEf, или ｗａ．ｍｅ/15551234567 — «exa​mple.com/ü» 加群discord.gg/AbC进群"
+    text = "Привет 😀 пиши: t . me / +AbC-dEf, или ｗａ．ｍｅ/15555550123 — «exa​mple.com/ü» 加群discord.gg/AbC进群"
     found = tl.findings(text)
     assert seen(text, found) == [
         ("telegram_invite", "https://t.me/+AbC-dEf", "t . me / +AbC-dEf"),
-        ("whatsapp_message", "https://wa.me/15551234567", "ｗａ．ｍｅ/15551234567"),
+        ("whatsapp_message", "https://wa.me/15555550123", "ｗａ．ｍｅ/15555550123"),
         ("web", "https://example.com/ü", "exa​mple.com/ü"),
         ("discord_invite", "https://discord.gg/AbC", "discord.gg/AbC"),
     ]
@@ -58,8 +59,8 @@ def test_options():
 
     options = FindOptions().allow("myapp.example")
     assert tl.findings_with("https://help.myapp.example/faq", options) == []
-    assert len(tl.findings_with("https://myapp.example.evil.net", options)) == 1
-    assert len(tl.findings_with("https://myapp.example@evil.net", options)) == 1
+    assert len(tl.findings_with("https://myapp.example.evil.example", options)) == 1
+    assert len(tl.findings_with("https://myapp.example@evil.example", options)) == 1
 
     assert tl.findings_with("https://example.com", FindOptions().plain(False)) == []
     found = tl.findings_with("example.com or https://example.org", FindOptions().schemeless(False))
@@ -100,11 +101,11 @@ def test_app_links():
     "url, label, handle",
     [
         ("https://chat.whatsapp.com/AbCdEf123", "whatsapp_invite", "AbCdEf123"),
-        ("https://wa.me/15551234567", "whatsapp_message", "15551234567"),
+        ("https://wa.me/15555550123", "whatsapp_message", "15555550123"),
         ("discord.gg/AbCdEf", "discord_invite", "AbCdEf"),
-        ("https://api.whatsapp.com/send?phone=15551234567&text=hi", "whatsapp_message", "15551234567"),
+        ("https://api.whatsapp.com/send?phone=15555550123&text=hi", "whatsapp_message", "15555550123"),
         ("t.me/+AbCdEf", "telegram_invite", "AbCdEf"),
-        ("https://signal.me/#p/+15551234567", "signal_message", "+15551234567"),
+        ("https://signal.me/#p/+15555550123", "signal_message", "+15555550123"),
         ("viber://pa?chatURI=shopbot", "viber_bot", "shopbot"),
         ("https://www.instagram.com/some.user/", "instagram_profile", "some.user"),
         ("https://www.instagram.com/p/Cabc/", "instagram_web", None),
@@ -129,8 +130,8 @@ def test_app_link_reasons():
     assert tl.app_link("https://xn--80ak6aa92e.com").reasons[0].code == "punycode_host"
     assert tl.app_link("t.me/+AbCdEf").telegram == "invite"
     assert tl.app_link("whatsapp://send?phone=1").host == "whatsapp"
-    f = tl.app_link("https://wa.me/15551234567").to_finding()
-    assert (f.kind, f.label, f.value, f.confidence) == (FindingKind.LINK, "whatsapp_message", "https://wa.me/15551234567", Confidence.HIGH)
+    f = tl.app_link("https://wa.me/15555550123").to_finding()
+    assert (f.kind, f.label, f.value, f.confidence) == (FindingKind.LINK, "whatsapp_message", "https://wa.me/15555550123", Confidence.HIGH)
     assert {"whatsapp", "telegram", "discord"} <= set(tl.apps())
     assert tl.FORMS == ("invite", "profile", "message", "bot", "web")
 
@@ -164,22 +165,23 @@ def test_is_deceptive():
 
 
 def test_innocent_corpus_gives_no_medium_or_high_finding():
-    lines = json.loads((HERE / "innocent.json").read_text(encoding="utf-8"))["lines"]
+    lines = json.loads((DATA / "innocent.json").read_text(encoding="utf-8"))["lines"]
     assert len(lines) >= 300
     alarms = [(line, f.value) for line in lines for f in tl.findings(line) if f.confidence >= Confidence.MEDIUM]
     assert alarms == []
 
 
 def test_disguised_corpus_rate():
-    cases = json.loads((HERE / "disguised.json").read_text(encoding="utf-8"))["cases"]
+    cases = json.loads((DATA / "disguised.json").read_text(encoding="utf-8"))["cases"]
     found = sure = 0
     for case in cases:
         hits = [f for f in tl.findings(case["text"]) if f.value == case["value"] and f.label == case["label"]]
         if hits:
             found += 1
             sure += hits[0].confidence >= Confidence.MEDIUM
-    # The floors the Rust crate holds itself to.
-    assert found >= 320 and sure >= 308, (found, sure, len(cases))
+    # What the Rust crate measures on this corpus: 321 found (96.1%), 314 at
+    # medium or high (94.0%). A change that lowers them is a regression.
+    assert found >= 321 and sure >= 314, (found, sure, len(cases))
 
 
 SIZE = 20_000  # 400 million steps if anything went quadratic
