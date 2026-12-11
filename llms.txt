@@ -39,7 +39,7 @@ tl.add_to_group_link("my_bot", rights=["delete_messages", "restrict_members"], s
 
 ## Links
 
-- Source: https://github.com/targaxyz/targa-links
+- Source: https://github.com/targaxyz/targa-links-py
 - JavaScript: `npm install targa-links` (https://github.com/targaxyz/targa-links-js)
 - Telegram link formats: https://core.telegram.org/api/links
 - More open-source tools: https://targa.dev/developers
