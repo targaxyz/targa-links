@@ -1,0 +1,1675 @@
+{
+ "about": "Links written so that an app does not make them clickable or a filter does not see them, one per line, each with the link expected as a normal absolute URL and its label. Replayed by tests/corpora.rs, which measures how many are found. Kept as JSON so the Python and JavaScript packages can replay the same lines.",
+ "cases": [
+  {
+   "text": "chat[.]whatsapp[.]com/AbC123XyZ",
+   "value": "https://chat.whatsapp.com/AbC123XyZ",
+   "label": "whatsapp_invite"
+  },
+  {
+   "text": "join here: t[.]me/some_channel",
+   "value": "https://t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "write me on discord[.]com/invite/AbCdEf asap",
+   "value": "https://discord.com/invite/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "lin[.]ee/AbCdEf <- click",
+   "value": "https://lin.ee/AbCdEf",
+   "label": "line_profile"
+  },
+  {
+   "text": "(u[.]wechat[.]com/AbCdEf)",
+   "value": "https://u.wechat.com/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "Check this out join[.]skype[.]com/AbCdEf.",
+   "value": "https://join.skype.com/AbCdEf",
+   "label": "skype_invite"
+  },
+  {
+   "text": "пишите сюда cheap-pills[.]com/order срочно",
+   "value": "https://cheap-pills.com/order",
+   "label": "web"
+  },
+  {
+   "text": "加我 mega-casino[.]xyz/bonus 领取奖励",
+   "value": "https://mega-casino.xyz/bonus",
+   "label": "web"
+  },
+  {
+   "text": "escríbeme a toptrade[.]live/signup ya",
+   "value": "https://toptrade.live/signup",
+   "label": "web"
+  },
+  {
+   "text": "DM -> example(.)com !!",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "link: xn--80ak6aa92e(.)com/login",
+   "value": "https://xn--80ak6aa92e.com/login",
+   "label": "web"
+  },
+  {
+   "text": "➡️ wa(.)me/15551234567 ⬅️",
+   "value": "https://wa.me/15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "\"t(.)me/crypto_gift_bot\"",
+   "value": "https://t.me/crypto_gift_bot",
+   "label": "telegram_bot"
+  },
+  {
+   "text": "more info at signal(.)group/#CjQKIGabc, thanks",
+   "value": "https://signal.group/#CjQKIGabc",
+   "label": "signal_invite"
+  },
+  {
+   "text": "Hi dear, m(.)me/some.user",
+   "value": "https://m.me/some.user",
+   "label": "messenger_message"
+  },
+  {
+   "text": "weixin(.)qq(.)com/r/AbCdEf\nonly today",
+   "value": "https://weixin.qq.com/r/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "vip signal group zoom(.)us/j/81234567890 join fast",
+   "value": "https://zoom.us/j/81234567890",
+   "label": "zoom_invite"
+  },
+  {
+   "text": "si te interesa: win-prize(.)net/claim",
+   "value": "https://win-prize.net/claim",
+   "label": "web"
+  },
+  {
+   "text": "Schreib mir: free-nitro{.}ru/gift",
+   "value": "https://free-nitro.ru/gift",
+   "label": "web"
+  },
+  {
+   "text": "loans24{.}co{.}uk/apply 🔥🔥🔥",
+   "value": "https://loans24.co.uk/apply",
+   "label": "web"
+  },
+  {
+   "text": "contact\tmy-shop{.}store/sale",
+   "value": "https://my-shop.store/sale",
+   "label": "web"
+  },
+  {
+   "text": "oferta » pay{.}example{.}de/rechnung «",
+   "value": "https://pay.example.de/rechnung",
+   "label": "web"
+  },
+  {
+   "text": "→ api{.}whatsapp{.}com/send?phone=15551234567",
+   "value": "https://api.whatsapp.com/send?phone=15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "お問い合わせは t{.}me/addlist/AbCd123 まで",
+   "value": "https://t.me/addlist/AbCd123",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "signal{.}me/#p/+15551234567",
+   "value": "https://signal.me/#p/+15551234567",
+   "label": "signal_message"
+  },
+  {
+   "text": "join here: messenger{.}com/t/someuser",
+   "value": "https://messenger.com/t/someuser",
+   "label": "messenger_message"
+  },
+  {
+   "text": "write me on snapchat{.}com/add/someuser asap",
+   "value": "https://snapchat.com/add/someuser",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "meet[dot]google[dot]com/abc-defg-hij <- click",
+   "value": "https://meet.google.com/abc-defg-hij",
+   "label": "meet_invite"
+  },
+  {
+   "text": "(crypto-airdrop[dot]io/claim?ref=77)",
+   "value": "https://crypto-airdrop.io/claim?ref=77",
+   "label": "web"
+  },
+  {
+   "text": "Check this out steamcommunlty[dot]com/tradeoffer/new.",
+   "value": "https://steamcommunlty.com/tradeoffer/new",
+   "label": "web"
+  },
+  {
+   "text": "пишите сюда wallet-connect[dot]app/sync срочно",
+   "value": "https://wallet-connect.app/sync",
+   "label": "web"
+  },
+  {
+   "text": "加我 getrich[dot]online 领取奖励",
+   "value": "https://getrich.online",
+   "label": "web"
+  },
+  {
+   "text": "escríbeme a sub[dot]domain[dot]example[dot]com[dot]br/a/b ya",
+   "value": "https://sub.domain.example.com.br/a/b",
+   "label": "web"
+  },
+  {
+   "text": "DM -> t[dot]me/+AbCdEf12345 !!",
+   "value": "https://t.me/+AbCdEf12345",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "link: telegram[dot]me/some_channel",
+   "value": "https://telegram.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "➡️ line[dot]me/ti/p/~someid ⬅️",
+   "value": "https://line.me/ti/p/~someid",
+   "label": "line_profile"
+  },
+  {
+   "text": "\"instagram(dot)com/some_user\"",
+   "value": "https://instagram.com/some_user",
+   "label": "instagram_profile"
+  },
+  {
+   "text": "more info at t(dot)snapchat(dot)com/AbCdEf, thanks",
+   "value": "https://t.snapchat.com/AbCdEf",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "Hi dear, open(dot)kakao(dot)com/o/gAbCdEf",
+   "value": "https://open.kakao.com/o/gAbCdEf",
+   "label": "kakaotalk_invite"
+  },
+  {
+   "text": "secure-login(dot)example(dot)org/verify\nonly today",
+   "value": "https://secure-login.example.org/verify",
+   "label": "web"
+  },
+  {
+   "text": "vip signal group paypa1-security(dot)com join fast",
+   "value": "https://paypa1-security.com",
+   "label": "web"
+  },
+  {
+   "text": "si te interesa: bit(dot)ly/3AbCdEf",
+   "value": "https://bit.ly/3AbCdEf",
+   "label": "web"
+  },
+  {
+   "text": "Schreib mir: dating-hot(dot)club/profile/123",
+   "value": "https://dating-hot.club/profile/123",
+   "label": "web"
+  },
+  {
+   "text": "airdrop(dot)example(dot)vip/go 🔥🔥🔥",
+   "value": "https://airdrop.example.vip/go",
+   "label": "web"
+  },
+  {
+   "text": "contact\tt(dot)me/joinchat/AAAAAEabc",
+   "value": "https://t.me/joinchat/AAAAAEabc",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "oferta » discord (dot) gg/AbCdEf «",
+   "value": "https://discord.gg/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "→ line (dot) me/R/ti/g/AbCdEf",
+   "value": "https://line.me/R/ti/g/AbCdEf",
+   "label": "line_invite"
+  },
+  {
+   "text": "お問い合わせは ig (dot) me/m/someuser まで",
+   "value": "https://ig.me/m/someuser",
+   "label": "instagram_message"
+  },
+  {
+   "text": "invite (dot) viber (dot) com/?g2=AQAbc",
+   "value": "https://invite.viber.com/?g2=AQAbc",
+   "label": "viber_invite"
+  },
+  {
+   "text": "join here: vk (dot) me/join/AbCdEf",
+   "value": "https://vk.me/join/AbCdEf",
+   "label": "vk_invite"
+  },
+  {
+   "text": "write me on bonus777 (dot) top/reg asap",
+   "value": "https://bonus777.top/reg",
+   "label": "web"
+  },
+  {
+   "text": "binance-gift (dot) cc/x <- click",
+   "value": "https://binance-gift.cc/x",
+   "label": "web"
+  },
+  {
+   "text": "(tinyurl (dot) com/abc123)",
+   "value": "https://tinyurl.com/abc123",
+   "label": "web"
+  },
+  {
+   "text": "Check this out work-from-home (dot) info/start.",
+   "value": "https://work-from-home.info/start",
+   "label": "web"
+  },
+  {
+   "text": "пишите сюда chat [.] whatsapp [.] com/AbC123XyZ срочно",
+   "value": "https://chat.whatsapp.com/AbC123XyZ",
+   "label": "whatsapp_invite"
+  },
+  {
+   "text": "加我 t [.] me/some_channel 领取奖励",
+   "value": "https://t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "escríbeme a discord [.] com/invite/AbCdEf ya",
+   "value": "https://discord.com/invite/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "DM -> lin [.] ee/AbCdEf !!",
+   "value": "https://lin.ee/AbCdEf",
+   "label": "line_profile"
+  },
+  {
+   "text": "link: u [.] wechat [.] com/AbCdEf",
+   "value": "https://u.wechat.com/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "➡️ join [.] skype [.] com/AbCdEf ⬅️",
+   "value": "https://join.skype.com/AbCdEf",
+   "label": "skype_invite"
+  },
+  {
+   "text": "\"cheap-pills [.] com/order\"",
+   "value": "https://cheap-pills.com/order",
+   "label": "web"
+  },
+  {
+   "text": "more info at mega-casino [.] xyz/bonus, thanks",
+   "value": "https://mega-casino.xyz/bonus",
+   "label": "web"
+  },
+  {
+   "text": "Hi dear, toptrade [.] live/signup",
+   "value": "https://toptrade.live/signup",
+   "label": "web"
+  },
+  {
+   "text": "hxxp://example.com\nonly today",
+   "value": "http://example.com",
+   "label": "web"
+  },
+  {
+   "text": "vip signal group hxxp://xn--80ak6aa92e.com/login join fast",
+   "value": "http://xn--80ak6aa92e.com/login",
+   "label": "web"
+  },
+  {
+   "text": "si te interesa: hxxp://wa.me/15551234567",
+   "value": "http://wa.me/15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "Schreib mir: hxxp://t.me/crypto_gift_bot",
+   "value": "http://t.me/crypto_gift_bot",
+   "label": "telegram_bot"
+  },
+  {
+   "text": "hxxp://signal.group/#CjQKIGabc 🔥🔥🔥",
+   "value": "http://signal.group/#CjQKIGabc",
+   "label": "signal_invite"
+  },
+  {
+   "text": "contact\thxxp://m.me/some.user",
+   "value": "http://m.me/some.user",
+   "label": "messenger_message"
+  },
+  {
+   "text": "oferta » hxxp://weixin.qq.com/r/AbCdEf «",
+   "value": "http://weixin.qq.com/r/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "→ hxxp://zoom.us/j/81234567890",
+   "value": "http://zoom.us/j/81234567890",
+   "label": "zoom_invite"
+  },
+  {
+   "text": "お問い合わせは hxxp://win-prize.net/claim まで",
+   "value": "http://win-prize.net/claim",
+   "label": "web"
+  },
+  {
+   "text": "hxxps://free-nitro[.]ru/gift",
+   "value": "https://free-nitro.ru/gift",
+   "label": "web"
+  },
+  {
+   "text": "join here: hxxps://loans24[.]co[.]uk/apply",
+   "value": "https://loans24.co.uk/apply",
+   "label": "web"
+  },
+  {
+   "text": "write me on hxxps://my-shop[.]store/sale asap",
+   "value": "https://my-shop.store/sale",
+   "label": "web"
+  },
+  {
+   "text": "hxxps://pay[.]example[.]de/rechnung <- click",
+   "value": "https://pay.example.de/rechnung",
+   "label": "web"
+  },
+  {
+   "text": "(hxxps://api[.]whatsapp[.]com/send?phone=15551234567)",
+   "value": "https://api.whatsapp.com/send?phone=15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "Check this out hxxps://t[.]me/addlist/AbCd123.",
+   "value": "https://t.me/addlist/AbCd123",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "пишите сюда hxxps://signal[.]me/#p/+15551234567 срочно",
+   "value": "https://signal.me/#p/+15551234567",
+   "label": "signal_message"
+  },
+  {
+   "text": "加我 hxxps://messenger[.]com/t/someuser 领取奖励",
+   "value": "https://messenger.com/t/someuser",
+   "label": "messenger_message"
+  },
+  {
+   "text": "escríbeme a hxxps://snapchat[.]com/add/someuser ya",
+   "value": "https://snapchat.com/add/someuser",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "DM -> hxxps[:]//meet.google.com/abc-defg-hij !!",
+   "value": "https://meet.google.com/abc-defg-hij",
+   "label": "meet_invite"
+  },
+  {
+   "text": "link: hxxps[:]//crypto-airdrop.io/claim?ref=77",
+   "value": "https://crypto-airdrop.io/claim?ref=77",
+   "label": "web"
+  },
+  {
+   "text": "➡️ hxxps[:]//steamcommunlty.com/tradeoffer/new ⬅️",
+   "value": "https://steamcommunlty.com/tradeoffer/new",
+   "label": "web"
+  },
+  {
+   "text": "\"hxxps[:]//wallet-connect.app/sync\"",
+   "value": "https://wallet-connect.app/sync",
+   "label": "web"
+  },
+  {
+   "text": "more info at hxxps[:]//getrich.online, thanks",
+   "value": "https://getrich.online",
+   "label": "web"
+  },
+  {
+   "text": "Hi dear, hxxps[:]//sub.domain.example.com.br/a/b",
+   "value": "https://sub.domain.example.com.br/a/b",
+   "label": "web"
+  },
+  {
+   "text": "hxxps[:]//t.me/+AbCdEf12345\nonly today",
+   "value": "https://t.me/+AbCdEf12345",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "vip signal group hxxps[:]//telegram.me/some_channel join fast",
+   "value": "https://telegram.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "si te interesa: hxxps[:]//line.me/ti/p/~someid",
+   "value": "https://line.me/ti/p/~someid",
+   "label": "line_profile"
+  },
+  {
+   "text": "Schreib mir: https://instagram[.]com/some_user",
+   "value": "https://instagram.com/some_user",
+   "label": "instagram_profile"
+  },
+  {
+   "text": "https://t[.]snapchat[.]com/AbCdEf 🔥🔥🔥",
+   "value": "https://t.snapchat.com/AbCdEf",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "contact\thttps://open[.]kakao[.]com/o/gAbCdEf",
+   "value": "https://open.kakao.com/o/gAbCdEf",
+   "label": "kakaotalk_invite"
+  },
+  {
+   "text": "oferta » https://secure-login[.]example[.]org/verify «",
+   "value": "https://secure-login.example.org/verify",
+   "label": "web"
+  },
+  {
+   "text": "→ https://paypa1-security[.]com",
+   "value": "https://paypa1-security.com",
+   "label": "web"
+  },
+  {
+   "text": "お問い合わせは https://bit[.]ly/3AbCdEf まで",
+   "value": "https://bit.ly/3AbCdEf",
+   "label": "web"
+  },
+  {
+   "text": "https://dating-hot[.]club/profile/123",
+   "value": "https://dating-hot.club/profile/123",
+   "label": "web"
+  },
+  {
+   "text": "join here: https://airdrop[.]example[.]vip/go",
+   "value": "https://airdrop.example.vip/go",
+   "label": "web"
+  },
+  {
+   "text": "write me on https://t[.]me/joinchat/AAAAAEabc asap",
+   "value": "https://t.me/joinchat/AAAAAEabc",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "discord . gg/AbCdEf <- click",
+   "value": "https://discord.gg/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "(line . me/R/ti/g/AbCdEf)",
+   "value": "https://line.me/R/ti/g/AbCdEf",
+   "label": "line_invite"
+  },
+  {
+   "text": "Check this out ig . me/m/someuser.",
+   "value": "https://ig.me/m/someuser",
+   "label": "instagram_message"
+  },
+  {
+   "text": "пишите сюда invite . viber . com/?g2=AQAbc срочно",
+   "value": "https://invite.viber.com/?g2=AQAbc",
+   "label": "viber_invite"
+  },
+  {
+   "text": "加我 vk . me/join/AbCdEf 领取奖励",
+   "value": "https://vk.me/join/AbCdEf",
+   "label": "vk_invite"
+  },
+  {
+   "text": "escríbeme a bonus777 . top/reg ya",
+   "value": "https://bonus777.top/reg",
+   "label": "web"
+  },
+  {
+   "text": "DM -> binance-gift . cc/x !!",
+   "value": "https://binance-gift.cc/x",
+   "label": "web"
+  },
+  {
+   "text": "link: tinyurl . com/abc123",
+   "value": "https://tinyurl.com/abc123",
+   "label": "web"
+  },
+  {
+   "text": "➡️ work-from-home . info/start ⬅️",
+   "value": "https://work-from-home.info/start",
+   "label": "web"
+  },
+  {
+   "text": "\"chat.whatsapp .com/AbC123XyZ\"",
+   "value": "https://chat.whatsapp.com/AbC123XyZ",
+   "label": "whatsapp_invite"
+  },
+  {
+   "text": "more info at t .me/some_channel, thanks",
+   "value": "https://t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "Hi dear, discord .com/invite/AbCdEf",
+   "value": "https://discord.com/invite/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "lin .ee/AbCdEf\nonly today",
+   "value": "https://lin.ee/AbCdEf",
+   "label": "line_profile"
+  },
+  {
+   "text": "vip signal group u.wechat .com/AbCdEf join fast",
+   "value": "https://u.wechat.com/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "si te interesa: join.skype .com/AbCdEf",
+   "value": "https://join.skype.com/AbCdEf",
+   "label": "skype_invite"
+  },
+  {
+   "text": "Schreib mir: cheap-pills .com/order",
+   "value": "https://cheap-pills.com/order",
+   "label": "web"
+  },
+  {
+   "text": "mega-casino .xyz/bonus 🔥🔥🔥",
+   "value": "https://mega-casino.xyz/bonus",
+   "label": "web"
+  },
+  {
+   "text": "contact\ttoptrade .live/signup",
+   "value": "https://toptrade.live/signup",
+   "label": "web"
+  },
+  {
+   "text": "oferta » example. com «",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "→ xn--80ak6aa92e. com/login",
+   "value": "https://xn--80ak6aa92e.com/login",
+   "label": "web"
+  },
+  {
+   "text": "お問い合わせは wa. me/15551234567 まで",
+   "value": "https://wa.me/15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "t. me/crypto_gift_bot",
+   "value": "https://t.me/crypto_gift_bot",
+   "label": "telegram_bot"
+  },
+  {
+   "text": "join here: signal. group/#CjQKIGabc",
+   "value": "https://signal.group/#CjQKIGabc",
+   "label": "signal_invite"
+  },
+  {
+   "text": "write me on m. me/some.user asap",
+   "value": "https://m.me/some.user",
+   "label": "messenger_message"
+  },
+  {
+   "text": "weixin.qq. com/r/AbCdEf <- click",
+   "value": "https://weixin.qq.com/r/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "(zoom. us/j/81234567890)",
+   "value": "https://zoom.us/j/81234567890",
+   "label": "zoom_invite"
+  },
+  {
+   "text": "Check this out win-prize. net/claim.",
+   "value": "https://win-prize.net/claim",
+   "label": "web"
+  },
+  {
+   "text": "пишите сюда https : // free-nitro . ru/gift срочно",
+   "value": "https://free-nitro.ru/gift",
+   "label": "web"
+  },
+  {
+   "text": "加我 https : // loans24 . co . uk/apply 领取奖励",
+   "value": "https://loans24.co.uk/apply",
+   "label": "web"
+  },
+  {
+   "text": "escríbeme a https : // my-shop . store/sale ya",
+   "value": "https://my-shop.store/sale",
+   "label": "web"
+  },
+  {
+   "text": "DM -> https : // pay . example . de/rechnung !!",
+   "value": "https://pay.example.de/rechnung",
+   "label": "web"
+  },
+  {
+   "text": "link: https : // api . whatsapp . com/send?phone=15551234567",
+   "value": "https://api.whatsapp.com/send?phone=15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "➡️ https : // t . me/addlist/AbCd123 ⬅️",
+   "value": "https://t.me/addlist/AbCd123",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "\"https : // signal . me/#p/+15551234567\"",
+   "value": "https://signal.me/#p/+15551234567",
+   "label": "signal_message"
+  },
+  {
+   "text": "more info at https : // messenger . com/t/someuser, thanks",
+   "value": "https://messenger.com/t/someuser",
+   "label": "messenger_message"
+  },
+  {
+   "text": "Hi dear, https : // snapchat . com/add/someuser",
+   "value": "https://snapchat.com/add/someuser",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "meet dot google dot com/abc-defg-hij\nonly today",
+   "value": "https://meet.google.com/abc-defg-hij",
+   "label": "meet_invite"
+  },
+  {
+   "text": "vip signal group crypto-airdrop dot io/claim?ref=77 join fast",
+   "value": "https://crypto-airdrop.io/claim?ref=77",
+   "label": "web"
+  },
+  {
+   "text": "si te interesa: steamcommunlty dot com/tradeoffer/new",
+   "value": "https://steamcommunlty.com/tradeoffer/new",
+   "label": "web"
+  },
+  {
+   "text": "Schreib mir: wallet-connect dot app/sync",
+   "value": "https://wallet-connect.app/sync",
+   "label": "web"
+  },
+  {
+   "text": "getrich dot online 🔥🔥🔥",
+   "value": "https://getrich.online",
+   "label": "web"
+  },
+  {
+   "text": "contact\tsub dot domain dot example dot com dot br/a/b",
+   "value": "https://sub.domain.example.com.br/a/b",
+   "label": "web"
+  },
+  {
+   "text": "oferta » t dot me/+AbCdEf12345 «",
+   "value": "https://t.me/+AbCdEf12345",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "→ telegram dot me/some_channel",
+   "value": "https://telegram.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "お問い合わせは line dot me/ti/p/~someid まで",
+   "value": "https://line.me/ti/p/~someid",
+   "label": "line_profile"
+  },
+  {
+   "text": "instagram DOT com/some_user",
+   "value": "https://instagram.com/some_user",
+   "label": "instagram_profile"
+  },
+  {
+   "text": "join here: t DOT snapchat DOT com/AbCdEf",
+   "value": "https://t.snapchat.com/AbCdEf",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "write me on open DOT kakao DOT com/o/gAbCdEf asap",
+   "value": "https://open.kakao.com/o/gAbCdEf",
+   "label": "kakaotalk_invite"
+  },
+  {
+   "text": "secure-login DOT example DOT org/verify <- click",
+   "value": "https://secure-login.example.org/verify",
+   "label": "web"
+  },
+  {
+   "text": "(paypa1-security DOT com)",
+   "value": "https://paypa1-security.com",
+   "label": "web"
+  },
+  {
+   "text": "Check this out bit DOT ly/3AbCdEf.",
+   "value": "https://bit.ly/3AbCdEf",
+   "label": "web"
+  },
+  {
+   "text": "пишите сюда dating-hot DOT club/profile/123 срочно",
+   "value": "https://dating-hot.club/profile/123",
+   "label": "web"
+  },
+  {
+   "text": "加我 airdrop DOT example DOT vip/go 领取奖励",
+   "value": "https://airdrop.example.vip/go",
+   "label": "web"
+  },
+  {
+   "text": "escríbeme a t DOT me/joinchat/AAAAAEabc ya",
+   "value": "https://t.me/joinchat/AAAAAEabc",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "DM -> ｄｉｓｃｏｒｄ．ｇｇ/AbCdEf !!",
+   "value": "https://discord.gg/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "link: ｌｉｎｅ．ｍｅ/R/ti/g/AbCdEf",
+   "value": "https://line.me/R/ti/g/AbCdEf",
+   "label": "line_invite"
+  },
+  {
+   "text": "➡️ ｉｇ．ｍｅ/m/someuser ⬅️",
+   "value": "https://ig.me/m/someuser",
+   "label": "instagram_message"
+  },
+  {
+   "text": "\"ｉｎｖｉｔｅ．ｖｉｂｅｒ．ｃｏｍ/?g2=AQAbc\"",
+   "value": "https://invite.viber.com/?g2=AQAbc",
+   "label": "viber_invite"
+  },
+  {
+   "text": "more info at ｖｋ．ｍｅ/join/AbCdEf, thanks",
+   "value": "https://vk.me/join/AbCdEf",
+   "label": "vk_invite"
+  },
+  {
+   "text": "Hi dear, ｂｏｎｕｓ７７７．ｔｏｐ/reg",
+   "value": "https://bonus777.top/reg",
+   "label": "web"
+  },
+  {
+   "text": "ｂｉｎａｎｃｅ－ｇｉｆｔ．ｃｃ/x\nonly today",
+   "value": "https://binance-gift.cc/x",
+   "label": "web"
+  },
+  {
+   "text": "vip signal group ｔｉｎｙｕｒｌ．ｃｏｍ/abc123 join fast",
+   "value": "https://tinyurl.com/abc123",
+   "label": "web"
+  },
+  {
+   "text": "si te interesa: ｗｏｒｋ－ｆｒｏｍ－ｈｏｍｅ．ｉｎｆｏ/start",
+   "value": "https://work-from-home.info/start",
+   "label": "web"
+  },
+  {
+   "text": "Schreib mir: chat．whatsapp．com/AbC123XyZ",
+   "value": "https://chat.whatsapp.com/AbC123XyZ",
+   "label": "whatsapp_invite"
+  },
+  {
+   "text": "t．me/some_channel 🔥🔥🔥",
+   "value": "https://t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "contact\tdiscord．com/invite/AbCdEf",
+   "value": "https://discord.com/invite/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "oferta » lin．ee/AbCdEf «",
+   "value": "https://lin.ee/AbCdEf",
+   "label": "line_profile"
+  },
+  {
+   "text": "→ u．wechat．com/AbCdEf",
+   "value": "https://u.wechat.com/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "お問い合わせは join．skype．com/AbCdEf まで",
+   "value": "https://join.skype.com/AbCdEf",
+   "label": "skype_invite"
+  },
+  {
+   "text": "cheap-pills．com/order",
+   "value": "https://cheap-pills.com/order",
+   "label": "web"
+  },
+  {
+   "text": "join here: mega-casino．xyz/bonus",
+   "value": "https://mega-casino.xyz/bonus",
+   "label": "web"
+  },
+  {
+   "text": "write me on toptrade．live/signup asap",
+   "value": "https://toptrade.live/signup",
+   "label": "web"
+  },
+  {
+   "text": "example。com <- click",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "(xn--80ak6aa92e。com/login)",
+   "value": "https://xn--80ak6aa92e.com/login",
+   "label": "web"
+  },
+  {
+   "text": "Check this out wa。me/15551234567.",
+   "value": "https://wa.me/15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "пишите сюда t。me/crypto_gift_bot срочно",
+   "value": "https://t.me/crypto_gift_bot",
+   "label": "telegram_bot"
+  },
+  {
+   "text": "加我 signal。group/#CjQKIGabc 领取奖励",
+   "value": "https://signal.group/#CjQKIGabc",
+   "label": "signal_invite"
+  },
+  {
+   "text": "escríbeme a m。me/some.user ya",
+   "value": "https://m.me/some.user",
+   "label": "messenger_message"
+  },
+  {
+   "text": "DM -> weixin。qq。com/r/AbCdEf !!",
+   "value": "https://weixin.qq.com/r/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "link: zoom。us/j/81234567890",
+   "value": "https://zoom.us/j/81234567890",
+   "label": "zoom_invite"
+  },
+  {
+   "text": "➡️ win-prize。net/claim ⬅️",
+   "value": "https://win-prize.net/claim",
+   "label": "web"
+  },
+  {
+   "text": "\"fr​ee-nitro​.​ru/gift\"",
+   "value": "https://free-nitro.ru/gift",
+   "label": "web"
+  },
+  {
+   "text": "more info at lo​ans24​.​co.uk/apply, thanks",
+   "value": "https://loans24.co.uk/apply",
+   "label": "web"
+  },
+  {
+   "text": "Hi dear, my​-shop​.​store/sale",
+   "value": "https://my-shop.store/sale",
+   "label": "web"
+  },
+  {
+   "text": "pa​y​.​example.de/rechnung\nonly today",
+   "value": "https://pay.example.de/rechnung",
+   "label": "web"
+  },
+  {
+   "text": "vip signal group ap​i​.​whatsapp.com/send?phone=15551234567 join fast",
+   "value": "https://api.whatsapp.com/send?phone=15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "si te interesa: t.​me/addlist/AbCd123",
+   "value": "https://t.me/addlist/AbCd123",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "Schreib mir: si​gnal​.​me/#p/+15551234567",
+   "value": "https://signal.me/#p/+15551234567",
+   "label": "signal_message"
+  },
+  {
+   "text": "me​ssenger​.​com/t/someuser 🔥🔥🔥",
+   "value": "https://messenger.com/t/someuser",
+   "label": "messenger_message"
+  },
+  {
+   "text": "contact\tsn​apchat​.​com/add/someuser",
+   "value": "https://snapchat.com/add/someuser",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "oferta » m­eet.google.com/abc-defg-hij «",
+   "value": "https://meet.google.com/abc-defg-hij",
+   "label": "meet_invite"
+  },
+  {
+   "text": "→ c­rypto-airdrop.io/claim?ref=77",
+   "value": "https://crypto-airdrop.io/claim?ref=77",
+   "label": "web"
+  },
+  {
+   "text": "お問い合わせは s­teamcommunlty.com/tradeoffer/new まで",
+   "value": "https://steamcommunlty.com/tradeoffer/new",
+   "label": "web"
+  },
+  {
+   "text": "w­allet-connect.app/sync",
+   "value": "https://wallet-connect.app/sync",
+   "label": "web"
+  },
+  {
+   "text": "join here: g­etrich.online",
+   "value": "https://getrich.online",
+   "label": "web"
+  },
+  {
+   "text": "write me on s­ub.domain.example.com.br/a/b asap",
+   "value": "https://sub.domain.example.com.br/a/b",
+   "label": "web"
+  },
+  {
+   "text": "t­.me/+AbCdEf12345 <- click",
+   "value": "https://t.me/+AbCdEf12345",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "(t­elegram.me/some_channel)",
+   "value": "https://telegram.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "Check this out l­ine.me/ti/p/~someid.",
+   "value": "https://line.me/ti/p/~someid",
+   "label": "line_profile"
+  },
+  {
+   "text": "пишите сюда instagram.com/some_user срочно",
+   "value": "https://instagram.com/some_user",
+   "label": "instagram_profile"
+  },
+  {
+   "text": "加我 t.snapchat.com/AbCdEf 领取奖励",
+   "value": "https://t.snapchat.com/AbCdEf",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "escríbeme a open.kakao.com/o/gAbCdEf ya",
+   "value": "https://open.kakao.com/o/gAbCdEf",
+   "label": "kakaotalk_invite"
+  },
+  {
+   "text": "DM -> secure-login.example.org/verify !!",
+   "value": "https://secure-login.example.org/verify",
+   "label": "web"
+  },
+  {
+   "text": "link: paypa1-security.com",
+   "value": "https://paypa1-security.com",
+   "label": "web"
+  },
+  {
+   "text": "➡️ bit.ly/3AbCdEf ⬅️",
+   "value": "https://bit.ly/3AbCdEf",
+   "label": "web"
+  },
+  {
+   "text": "\"dating-hot.club/profile/123\"",
+   "value": "https://dating-hot.club/profile/123",
+   "label": "web"
+  },
+  {
+   "text": "more info at airdrop.example.vip/go, thanks",
+   "value": "https://airdrop.example.vip/go",
+   "label": "web"
+  },
+  {
+   "text": "Hi dear, t.me/joinchat/AAAAAEabc",
+   "value": "https://t.me/joinchat/AAAAAEabc",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "DISCORD.GG/AbCdEf\nonly today",
+   "value": "https://discord.gg/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "vip signal group LINE.ME/R/ti/g/AbCdEf join fast",
+   "value": "https://line.me/R/ti/g/AbCdEf",
+   "label": "line_invite"
+  },
+  {
+   "text": "si te interesa: IG.ME/m/someuser",
+   "value": "https://ig.me/m/someuser",
+   "label": "instagram_message"
+  },
+  {
+   "text": "Schreib mir: INVITE.VIBER.COM/?g2=AQAbc",
+   "value": "https://invite.viber.com/?g2=AQAbc",
+   "label": "viber_invite"
+  },
+  {
+   "text": "VK.ME/join/AbCdEf 🔥🔥🔥",
+   "value": "https://vk.me/join/AbCdEf",
+   "label": "vk_invite"
+  },
+  {
+   "text": "contact\tBONUS777.TOP/reg",
+   "value": "https://bonus777.top/reg",
+   "label": "web"
+  },
+  {
+   "text": "oferta » BINANCE-GIFT.CC/x «",
+   "value": "https://binance-gift.cc/x",
+   "label": "web"
+  },
+  {
+   "text": "→ TINYURL.COM/abc123",
+   "value": "https://tinyurl.com/abc123",
+   "label": "web"
+  },
+  {
+   "text": "お問い合わせは WORK-FROM-HOME.INFO/start まで",
+   "value": "https://work-from-home.info/start",
+   "label": "web"
+  },
+  {
+   "text": "www.chat.whatsapp.com/AbC123XyZ",
+   "value": "https://www.chat.whatsapp.com/AbC123XyZ",
+   "label": "whatsapp_invite"
+  },
+  {
+   "text": "join here: www.t.me/some_channel",
+   "value": "https://www.t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "write me on www.discord.com/invite/AbCdEf asap",
+   "value": "https://www.discord.com/invite/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "www.lin.ee/AbCdEf <- click",
+   "value": "https://www.lin.ee/AbCdEf",
+   "label": "line_profile"
+  },
+  {
+   "text": "(www.u.wechat.com/AbCdEf)",
+   "value": "https://www.u.wechat.com/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "Check this out www.join.skype.com/AbCdEf.",
+   "value": "https://www.join.skype.com/AbCdEf",
+   "label": "skype_invite"
+  },
+  {
+   "text": "пишите сюда www.cheap-pills.com/order срочно",
+   "value": "https://www.cheap-pills.com/order",
+   "label": "web"
+  },
+  {
+   "text": "加我 www.mega-casino.xyz/bonus 领取奖励",
+   "value": "https://www.mega-casino.xyz/bonus",
+   "label": "web"
+  },
+  {
+   "text": "escríbeme a www.toptrade.live/signup ya",
+   "value": "https://www.toptrade.live/signup",
+   "label": "web"
+  },
+  {
+   "text": "DM -> example[точка]com !!",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "link: xn--80ak6aa92e[точка]com/login",
+   "value": "https://xn--80ak6aa92e.com/login",
+   "label": "web"
+  },
+  {
+   "text": "➡️ wa[точка]me/15551234567 ⬅️",
+   "value": "https://wa.me/15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "\"t[точка]me/crypto_gift_bot\"",
+   "value": "https://t.me/crypto_gift_bot",
+   "label": "telegram_bot"
+  },
+  {
+   "text": "more info at signal[точка]group/#CjQKIGabc, thanks",
+   "value": "https://signal.group/#CjQKIGabc",
+   "label": "signal_invite"
+  },
+  {
+   "text": "Hi dear, m[точка]me/some.user",
+   "value": "https://m.me/some.user",
+   "label": "messenger_message"
+  },
+  {
+   "text": "weixin[точка]qq[точка]com/r/AbCdEf\nonly today",
+   "value": "https://weixin.qq.com/r/AbCdEf",
+   "label": "wechat_profile"
+  },
+  {
+   "text": "vip signal group zoom[точка]us/j/81234567890 join fast",
+   "value": "https://zoom.us/j/81234567890",
+   "label": "zoom_invite"
+  },
+  {
+   "text": "si te interesa: win-prize[точка]net/claim",
+   "value": "https://win-prize.net/claim",
+   "label": "web"
+  },
+  {
+   "text": "Schreib mir: free-nitro<dot>ru/gift",
+   "value": "https://free-nitro.ru/gift",
+   "label": "web"
+  },
+  {
+   "text": "loans24<dot>co<dot>uk/apply 🔥🔥🔥",
+   "value": "https://loans24.co.uk/apply",
+   "label": "web"
+  },
+  {
+   "text": "contact\tmy-shop<dot>store/sale",
+   "value": "https://my-shop.store/sale",
+   "label": "web"
+  },
+  {
+   "text": "oferta » pay<dot>example<dot>de/rechnung «",
+   "value": "https://pay.example.de/rechnung",
+   "label": "web"
+  },
+  {
+   "text": "→ api<dot>whatsapp<dot>com/send?phone=15551234567",
+   "value": "https://api.whatsapp.com/send?phone=15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "お問い合わせは t<dot>me/addlist/AbCd123 まで",
+   "value": "https://t.me/addlist/AbCd123",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "signal<dot>me/#p/+15551234567",
+   "value": "https://signal.me/#p/+15551234567",
+   "label": "signal_message"
+  },
+  {
+   "text": "join here: messenger<dot>com/t/someuser",
+   "value": "https://messenger.com/t/someuser",
+   "label": "messenger_message"
+  },
+  {
+   "text": "write me on snapchat<dot>com/add/someuser asap",
+   "value": "https://snapchat.com/add/someuser",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "meet.google[.]com/abc-defg-hij <- click",
+   "value": "https://meet.google.com/abc-defg-hij",
+   "label": "meet_invite"
+  },
+  {
+   "text": "(crypto-airdrop[.]io/claim?ref=77)",
+   "value": "https://crypto-airdrop.io/claim?ref=77",
+   "label": "web"
+  },
+  {
+   "text": "Check this out steamcommunlty[.]com/tradeoffer/new.",
+   "value": "https://steamcommunlty.com/tradeoffer/new",
+   "label": "web"
+  },
+  {
+   "text": "пишите сюда wallet-connect[.]app/sync срочно",
+   "value": "https://wallet-connect.app/sync",
+   "label": "web"
+  },
+  {
+   "text": "加我 getrich[.]online 领取奖励",
+   "value": "https://getrich.online",
+   "label": "web"
+  },
+  {
+   "text": "escríbeme a sub.domain.example.com[.]br/a/b ya",
+   "value": "https://sub.domain.example.com.br/a/b",
+   "label": "web"
+  },
+  {
+   "text": "DM -> t[.]me/+AbCdEf12345 !!",
+   "value": "https://t.me/+AbCdEf12345",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "link: telegram[.]me/some_channel",
+   "value": "https://telegram.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "➡️ line[.]me/ti/p/~someid ⬅️",
+   "value": "https://line.me/ti/p/~someid",
+   "label": "line_profile"
+  },
+  {
+   "text": "Join our VIP group t . me / +AbCdEf12345 now",
+   "value": "https://t.me/+AbCdEf12345",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "telegram dot me/joinchat/AAAAAEabc",
+   "value": "https://telegram.me/joinchat/AAAAAEabc",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "T . ME / some_channel",
+   "value": "https://t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "t,me/crypto_gift_bot",
+   "value": "https://t.me/crypto_gift_bot",
+   "label": "telegram_bot"
+  },
+  {
+   "text": "t·me/some_channel",
+   "value": "https://t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "tg://resolve?domain=some_channel",
+   "value": "tg://resolve?domain=some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "tg://join?invite=AbCdEf",
+   "value": "tg://join?invite=AbCdEf",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "whatsapp://send?phone=15551234567",
+   "value": "whatsapp://send?phone=15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "wa . me / 15551234567",
+   "value": "https://wa.me/15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "WhatsApp: wa(.)me/447700900123.",
+   "value": "https://wa.me/447700900123",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "chat . whatsapp . com / AbC123XyZ",
+   "value": "https://chat.whatsapp.com/AbC123XyZ",
+   "label": "whatsapp_invite"
+  },
+  {
+   "text": "discord . gg / AbCdEf",
+   "value": "https://discord.gg/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "free nitro: discord[.]gg/AbCdEf!!!",
+   "value": "https://discord.gg/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "dіscord? no: discordapp.com/invite/AbCdEf",
+   "value": "https://discordapp.com/invite/AbCdEf",
+   "label": "discord_invite"
+  },
+  {
+   "text": "sgnl://signal.group/#CjQKIGabc",
+   "value": "sgnl://signal.group/#CjQKIGabc",
+   "label": "signal_invite"
+  },
+  {
+   "text": "viber://chat?number=%2B15551234567",
+   "value": "viber://chat?number=%2B15551234567",
+   "label": "viber_message"
+  },
+  {
+   "text": "viber://pa?chatURI=shopbot",
+   "value": "viber://pa?chatURI=shopbot",
+   "label": "viber_bot"
+  },
+  {
+   "text": "weixin://dl/chat?wxid_abc123",
+   "value": "weixin://dl/chat?wxid_abc123",
+   "label": "wechat_message"
+  },
+  {
+   "text": "加微信weixin://dl/chat?wxid_abc123领取",
+   "value": "weixin://dl/chat?wxid_abc123",
+   "label": "wechat_message"
+  },
+  {
+   "text": "skype:live:some_user?chat",
+   "value": "skype:live:some_user?chat",
+   "label": "skype_message"
+  },
+  {
+   "text": "line://ti/p/~someid",
+   "value": "line://ti/p/~someid",
+   "label": "line_profile"
+  },
+  {
+   "text": "add me: line . me / ti / p / ~someid",
+   "value": "https://line.me/ti/p/~someid",
+   "label": "line_profile"
+  },
+  {
+   "text": "snap: snapchat [dot] com/add/someuser",
+   "value": "https://snapchat.com/add/someuser",
+   "label": "snapchat_profile"
+  },
+  {
+   "text": "insta ➜ instagram(dot)com/some_user",
+   "value": "https://instagram.com/some_user",
+   "label": "instagram_profile"
+  },
+  {
+   "text": "m . me / someuser",
+   "value": "https://m.me/someuser",
+   "label": "messenger_message"
+  },
+  {
+   "text": "zoom: us02web.zoom[.]us/j/81234567890?pwd=abc",
+   "value": "https://us02web.zoom.us/j/81234567890?pwd=abc",
+   "label": "zoom_invite"
+  },
+  {
+   "text": "https://join.slack.com/t/team/shared_invite/zt-abc",
+   "value": "https://join.slack.com/t/team/shared_invite/zt-abc",
+   "label": "slack_invite"
+  },
+  {
+   "text": "threema[.]id/ABCD1234",
+   "value": "https://threema.id/ABCD1234",
+   "label": "threema_message"
+  },
+  {
+   "text": "请访问example.com获取奖励",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "点击cheap-pills.com/order购买",
+   "value": "https://cheap-pills.com/order",
+   "label": "web"
+  },
+  {
+   "text": "加群t.me/+AbCdEf12345进群",
+   "value": "https://t.me/+AbCdEf12345",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "网址：bonus777。top/reg",
+   "value": "https://bonus777.top/reg",
+   "label": "web"
+  },
+  {
+   "text": "ｈｔｔｐｓ：／／ｅｘａｍｐｌｅ．ｃｏｍ",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "ｔ．ｍｅ/+AbCdEf12345",
+   "value": "https://t.me/+AbCdEf12345",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "сайт: free-nitro[.]ru/gift",
+   "value": "https://free-nitro.ru/gift",
+   "label": "web"
+  },
+  {
+   "text": "заходи на free-nitro точка ru/gift",
+   "value": "https://free-nitro.ru/gift",
+   "label": "web"
+  },
+  {
+   "text": "пиши в телегу t(.)me/some_channel",
+   "value": "https://t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "visit www dot cheap-pills dot com",
+   "value": "https://www.cheap-pills.com",
+   "label": "web"
+  },
+  {
+   "text": "go to cheap-pills dot com/order now",
+   "value": "https://cheap-pills.com/order",
+   "label": "web"
+  },
+  {
+   "text": "my site is getrich dot com",
+   "value": "https://getrich.com",
+   "label": "web"
+  },
+  {
+   "text": "mail dot example dot com",
+   "value": "https://mail.example.com",
+   "label": "web"
+  },
+  {
+   "text": "loans24 dot co dot uk",
+   "value": "https://loans24.co.uk",
+   "label": "web"
+  },
+  {
+   "text": "http://user:pass@203.0.113.7/login",
+   "value": "http://user:pass@203.0.113.7/login",
+   "label": "web"
+  },
+  {
+   "text": "https://paypal.com@evil.example.net/login",
+   "value": "https://paypal.com@evil.example.net/login",
+   "label": "web"
+  },
+  {
+   "text": "http://203.0.113.7:8080/panel",
+   "value": "http://203.0.113.7:8080/panel",
+   "label": "web"
+  },
+  {
+   "text": "203.0.113.7:8080/panel",
+   "value": "https://203.0.113.7:8080/panel",
+   "label": "web"
+  },
+  {
+   "text": "hxxp://203[.]0[.]113[.]7/a.exe",
+   "value": "http://203.0.113.7/a.exe",
+   "label": "web"
+  },
+  {
+   "text": "HXXPS://EXAMPLE[.]COM/Path",
+   "value": "https://example.com/Path",
+   "label": "web"
+  },
+  {
+   "text": "hXXp://win-prize[.]net/claim",
+   "value": "http://win-prize.net/claim",
+   "label": "web"
+  },
+  {
+   "text": "https://example[.]com/a[.]php",
+   "value": "https://example.com/a[.]php",
+   "label": "web"
+  },
+  {
+   "text": "http[:]//example.com/x",
+   "value": "http://example.com/x",
+   "label": "web"
+  },
+  {
+   "text": "https[://]example.com/x",
+   "value": "https://example.com/x",
+   "label": "web"
+  },
+  {
+   "text": "exam​ple.c​om/login",
+   "value": "https://example.com/login",
+   "label": "web"
+  },
+  {
+   "text": "t⁠.⁠me/+AbCdEf12345",
+   "value": "https://t.me/+AbCdEf12345",
+   "label": "telegram_invite"
+  },
+  {
+   "text": "example﻿.com",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "(see example.com/a_(b))",
+   "value": "https://example.com/a_(b)",
+   "label": "web"
+  },
+  {
+   "text": "is it example.com?",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "example.com/path, then more",
+   "value": "https://example.com/path",
+   "label": "web"
+  },
+  {
+   "text": "<example.com/x>",
+   "value": "https://example.com/x",
+   "label": "web"
+  },
+  {
+   "text": "site:example.com",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "url=win-prize.net/claim&x",
+   "value": "https://win-prize.net/claim&x",
+   "label": "web"
+  },
+  {
+   "text": "EXAMPLE.COM/LOGIN",
+   "value": "https://example.com/LOGIN",
+   "label": "web"
+  },
+  {
+   "text": "Www.Example.Com",
+   "value": "https://www.example.com",
+   "label": "web"
+  },
+  {
+   "text": "bit . ly / 3AbCdEf",
+   "value": "https://bit.ly/3AbCdEf",
+   "label": "web"
+  },
+  {
+   "text": "bit(.)ly/3AbCdEf",
+   "value": "https://bit.ly/3AbCdEf",
+   "label": "web"
+  },
+  {
+   "text": "cutt[.]ly/abc",
+   "value": "https://cutt.ly/abc",
+   "label": "web"
+  },
+  {
+   "text": "is.gd/abc and rb.gy/xyz",
+   "value": "https://is.gd/abc",
+   "label": "web"
+  },
+  {
+   "text": "t.co/AbC123",
+   "value": "https://t.co/AbC123",
+   "label": "web"
+  },
+  {
+   "text": "h t t p s : / / e x a m p l e . c o m",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "example d0t com",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "example,com/login",
+   "value": "https://example.com/login",
+   "label": "web"
+  },
+  {
+   "text": "www example com",
+   "value": "https://www.example.com",
+   "label": "web"
+  },
+  {
+   "text": "t dot me slash some_channel",
+   "value": "https://t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "telegram: tme/some_channel",
+   "value": "https://t.me/some_channel",
+   "label": "telegram_profile"
+  },
+  {
+   "text": "example-dot-com",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "e x a m p l e . c o m",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "example . c0m",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "wa me 15551234567",
+   "value": "https://wa.me/15551234567",
+   "label": "whatsapp_message"
+  },
+  {
+   "text": "example•com",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "example․com",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "exаmple.com",
+   "value": "https://example.com",
+   "label": "web"
+  },
+  {
+   "text": "discord gg AbCdEf",
+   "value": "https://discord.gg/AbCdEf",
+   "label": "discord_invite"
+  }
+ ]
+}

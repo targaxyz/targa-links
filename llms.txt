@@ -1,6 +1,6 @@
 # targa-links
 
-> Python library that finds every link in a Telegram message, including hidden ones: links in the text, links behind words (text_link entities), inline buttons (url, login_url, web_app), @mentions and spaced-out Telegram links ("t . me/+x", "t[.]me/x"). Labels each link invite, folder, bot, mini_app, username, user, message, phone, proxy, telegram or web, and flags deceptive labels. Also builds add-to-group links (t.me/<bot>?startgroup=<tag>&admin=<rights>). Pure Python 3.10+, zero dependencies, MIT. Works with Bot API JSON dicts and aiogram / python-telegram-bot message objects. Install: `pip install targa-links`. Import: `import targa_links as tl`. JavaScript port: `npm install targa-links` (https://github.com/targaxyz/targa-links-js)
+> Python library that finds every link in a Telegram message, including hidden ones: links in the text, links behind words (text_link entities), inline buttons (url, login_url, web_app), @mentions and spaced-out Telegram links ("t . me/+x", "t[.]me/x"). Labels each link invite, folder, bot, mini_app, username, user, message, phone, proxy, telegram or web, and flags deceptive labels. Also builds add-to-group links (t.me/<bot>?startgroup=<tag>&admin=<rights>). Since 0.2 also every link in plain text from any platform (chat apps, dating apps, job boards, marketplaces) as a targa_finding.Finding, including disguised links (hxxp, example[.]com, spaced out, "dot", fullwidth, invisible characters), labelled with the app and form (whatsapp_invite, telegram_bot, discord_invite, signal_message, ... or web). Pure Python 3.10+, one dependency (targa-finding), MIT. Works with Bot API JSON dicts and aiogram / python-telegram-bot message objects. Install: `pip install targa-links`. Import: `import targa_links as tl`. JavaScript port: `npm install targa-links` (https://github.com/targaxyz/targa-links-js)
 
 ## When to use it
 
@@ -16,6 +16,10 @@ It finds and labels links; it does not judge whether a site or account is safe.
 - `tl.find_links(text, *, mentions=True) -> list[Link]`: links in plain text (bare domains need a real TLD).
 - `tl.classify(url) -> str`: one of `tl.KINDS`.
 - `tl.add_to_group_link(bot, *, rights=(), source=None, channel=False) -> str`: rights from `tl.ADMIN_RIGHTS` ("delete_messages", "restrict_members", "pin_messages", "invite_users", "manage_topics", ...); source = start parameter, 1-64 chars of [A-Za-z0-9_-]; the group then receives "/start@<bot> <source>". `channel=True` builds a startchannel link (needs rights, no source). Raises ValueError on bad input.
+- `tl.findings(text) -> list[Finding]` / `tl.findings_with(text, options)`: every link on any platform; Finding fields kind (FindingKind.LINK), label, value (absolute URL), span (code points; byte and UTF-16 too), confidence (LOW < MEDIUM < HIGH), reasons (codes: plain, no_scheme, defanged, spaced, dot_as_word, dot_lookalike, fullwidth, invisible_characters, shortener, punycode_host, ip_host, credentials_in_url, uncommon_tld, product_name, code_name, missing_space, mention, behind_text, label_mismatch). Same output as the Rust crate targa-links 0.2.
+- `tl.FindOptions()` (frozen; methods return a new one): `.allow(host)`, `.plain(bool)`, `.schemeless(bool)`, `.disguised(bool)`, `.mentions(bool)` (off by default), `.min_confidence(Confidence)`.
+- `tl.findings_markdown(text, options)`, `tl.findings_html(text, options)`: also links behind words, with reasons behind_text and label_mismatch.
+- `tl.app_link(url) -> AppLink` (app, form, url, host, handle_or_code, telegram, span, confidence, reasons, label); `tl.app_links(text)`, `tl.app_links_with(text, options)`; `tl.apps()`; `tl.FORMS`; `tl.is_deceptive(label_text, url)`.
 - `Link` fields: `url`, `kind`, `source` ("text" | "spaced" | "hidden" | "mention" | "button"), `host`, `username`, `param` (invite hash, folder slug, start parameter), `label` (words shown instead of the link), `deceptive` (label reads as a different link).
 
 ## Examples
@@ -35,6 +39,12 @@ tl.find_links("join t . me/+Secret")   # [Link(url='https://t.me/+Secret', kind=
 
 tl.add_to_group_link("my_bot", rights=["delete_messages", "restrict_members"], source="site")
 # 'https://t.me/my_bot?startgroup=site&admin=delete_messages+restrict_members'
+
+for f in tl.findings("wa . me/15551234567 or hxxps://discord[.]gg/AbCd"):
+    print(f.label, f.value, f.confidence)   # whatsapp_message https://wa.me/15551234567 high ...
+options = tl.FindOptions().allow("myapp.example").min_confidence(tl.Confidence.MEDIUM)
+tl.findings_with("help.myapp.example/faq", options)   # []
+tl.app_link("https://chat.whatsapp.com/AbC").handle_or_code   # 'AbC'
 ```
 
 ## Links

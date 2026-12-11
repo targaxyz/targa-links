@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "shorteners": [
+    "bit.ly", "t.co", "tinyurl.com", "cutt.ly", "is.gd", "rb.gy", "goo.gl", "ow.ly", "buff.ly",
+    "t.ly", "v.gd", "shorturl.at", "tiny.cc", "rebrand.ly", "s.id", "clck.ru", "vk.cc", "u.to",
+    "lnkd.in", "bl.ink", "short.io", "tny.im", "x.gd", "qr.ae", "surl.li", "urlz.fr", "kutt.it",
+    "shorter.me", "t.cn", "dwz.cn", "url.cn", "suo.im", "linktr.ee", "j.mp", "bit.do", "soo.gd",
+    "lnk.to", "trib.al", "dlvr.it", "ift.tt"
+  ],
+  "common_tlds": [
+    "com", "net", "org", "edu", "gov", "biz", "xyz", "co", "tv", "vip", "icu", "cyou", "sbs",
+    "cfd", "ltd", "tk", "ga", "cf", "gq", "ru", "ua", "kz", "de", "uk", "fr", "nl", "ch", "br",
+    "mx", "ar", "cn", "jp", "kr", "tw", "hk", "sg", "vn", "ph", "nz", "ca", "za", "ng", "ke", "eg",
+    "tr", "ae", "pk", "bd", "cz", "gr", "hu", "ro", "fi", "dk", "ie", "ee", "lt", "lv",
+    "xn--p1ai", "рф", "xn--fiqs8s", "中国", "xn--j1amh", "укр", "xn--80asehdb", "онлайн",
+    "xn--80aswg", "сайт"
+  ],
+  "word_tlds": [
+    "it", "is", "in", "at", "to", "me", "my", "no", "be", "by", "do", "us", "am", "es", "se", "il",
+    "sa", "eu", "si", "la", "ma", "al", "ir", "ve", "io", "au"
+  ],
+  "code_tlds": [
+    "rs", "md", "py", "sh", "pl", "pm", "so", "zip", "mov", "ai", "ps", "ml", "tf", "pub", "app",
+    "st", "sc", "lu", "fish", "work", "name", "id", "map", "cat", "select", "call", "total",
+    "data", "day", "run", "open", "search", "fit", "auto", "new", "now", "save", "style", "link",
+    "click", "build", "host", "zone", "page", "email", "phone", "info", "show", "date", "next",
+    "java", "foo", "bar", "prod", "int", "pt", "mk", "bg", "sv", "as", "gs", "nu", "re"
+  ],
+  "code_names": [
+    "self", "this", "cls", "super", "window", "document", "console", "process", "module",
+    "exports", "std", "os", "sys", "math", "json", "obj", "object", "args", "kwargs", "opts",
+    "options", "config", "cfg", "props", "state", "ctx", "context", "req", "res", "request",
+    "response", "err", "error", "event", "evt", "el", "elem", "element", "node", "item", "row",
+    "col", "result", "value", "key", "params", "query", "body", "headers", "env", "settings", "db",
+    "conn", "client", "server", "session", "cache", "logger", "log", "fmt", "fs", "str", "string",
+    "list", "dict", "array", "vec"
+  ],
+  "product_names": [
+    "asp.net", "ado.net", "vb.net", "ml.net", "socket.io", "draw.io"
+  ],
+  "sentence_words": [
+    "ok", "okay", "k", "kk", "yes", "yeah", "yep", "yup", "no", "nope", "nah", "hi", "hey",
+    "hello", "bye", "thanks", "thx", "ty", "please", "pls", "sorry", "lol", "haha", "hmm", "well",
+    "so", "and", "but", "or", "wait", "done", "fine", "sure", "cool", "nice", "great", "good",
+    "bad", "right", "true", "same", "here", "there", "now", "then", "today", "tomorrow",
+    "yesterday", "later", "soon", "again", "never", "always", "maybe", "really", "exactly",
+    "agreed", "sold", "stop", "si", "sí", "vale", "bien", "bueno", "claro", "gracias", "hola",
+    "adios", "nada", "todo", "hoy", "ayer", "mañana", "ahora", "luego", "siempre", "nunca", "oui",
+    "non", "merci", "salut", "bonjour", "voila", "bon", "alors", "demain", "hier", "ja", "nein",
+    "danke", "hallo", "gut", "genau", "klar", "heute", "morgen", "gestern", "jetzt", "sim", "não",
+    "nao", "obrigado", "obrigada", "oi", "tchau", "hoje", "ontem", "amanhã", "agora", "ciao",
+    "grazie", "bene", "allora", "oggi", "ieri", "domani", "adesso", "nee", "dank", "bedankt",
+    "hoi", "goed", "vandaag", "gisteren", "da", "net", "ne", "spasibo", "privet", "poka"
+  ],
+  "dot_word_stoplist": [
+    "the", "a", "an", "this", "that", "these", "those", "of", "and", "or", "polka", "pre", "post",
+    "red", "first", "last", "every", "each", "one", "another", "old", "new", "big", "little",
+    "single", "tiny"
+  ]
+}

@@ -4,26 +4,30 @@ build-backend = "hatchling.build"
 
 [project]
 name = "targa-links"
-version = "0.1.2"
-description = "Find every link in a Telegram message, including hidden ones: text links, inline buttons, spaced-out t.me links, tg:// links; labelled invite, bot, mini app, username or web. Builds add-to-group links."
+version = "0.2.0"
+description = "Find every link in a message, including hidden and disguised ones (hxxp, example[.]com, spaced out, fullwidth), labelled with the app it leads to (WhatsApp, Telegram, Discord, Signal and more); every link in a Telegram message, add-to-group links."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Targa" }]
-keywords = ["telegram", "telegram-bot", "links", "url-extraction", "invite-link", "deep-link", "mini-app", "anti-spam", "phishing", "aiogram", "python-telegram-bot", "startgroup"]
+keywords = ["telegram", "telegram-bot", "links", "url-extraction", "invite-link", "deep-link", "mini-app", "anti-spam", "phishing", "aiogram", "python-telegram-bot", "startgroup", "whatsapp", "discord", "moderation", "trust-safety", "defang"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Communications :: Chat",
     "Topic :: Security",
     "Topic :: Text Processing",
     "Typing :: Typed",
 ]
-dependencies = []
+dependencies = ["targa-finding>=0.1,<0.2"]
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
@@ -37,7 +41,7 @@ Issues = "https://github.com/targaxyz/targa-links-py/issues"
 packages = ["src/targa_links"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "scripts", "README.md", "LICENSE"]
+include = ["src", "tests", "scripts", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

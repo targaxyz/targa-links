@@ -5,6 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Find every link in a Telegram message, including the hidden ones, in Python.
+Since 0.2, also every link in a message on any platform, disguised or not,
+with the app it leads to.
 
 Spam rarely shows its link plainly. It sits behind innocent words, on an
 inline button, in an @mention, or broken up as "t . me/+AbC" so Telegram does
@@ -22,7 +24,8 @@ Bot API message and returns every link with what it is and where it was:
 - **Add-to-group links**: build the link that adds your bot to a group with
   the admin rights it needs and a tag that tells you where the add came from.
 
-Zero dependencies, Python 3.10 and up, fully typed. Works with the JSON from
+One dependency ([targa-finding](https://github.com/targaxyz/targa-finding-py),
+the result type the Targa tools share), Python 3.10 and up, fully typed. Works with the JSON from
 the Bot API and with aiogram and python-telegram-bot message objects. A
 JavaScript port with the same behaviour: [targa-links-js](https://github.com/targaxyz/targa-links-js).
 
@@ -67,6 +70,80 @@ tl.add_to_group_link("my_bot", rights=["delete_messages", "restrict_members"], s
 `source` is `"text"` (shown in the text), `"spaced"` (a Telegram link broken
 up so it is not clickable), `"hidden"` (behind other words), `"mention"` or
 `"button"`.
+
+## Any platform: findings
+
+`findings(text)` reads plain text from any chat app, dating app, job board or
+marketplace and returns one `Finding` per link, in order: the same results as
+the Rust crate [targa-links](https://github.com/targaxyz/targa-links-rs),
+field for field.
+
+```python
+import targa_links as tl
+
+text = "Écrivez-nous: wa . me/15551234567 ou hxxps://discord[.]gg/AbCd, сайт ｅｘａｍｐｌｅ．ｃｏｍ"
+for f in tl.findings(text):
+    print(f.label, f.value, f.confidence, text[f.span.start:f.span.end])
+# whatsapp_message https://wa.me/15551234567 high wa . me/15551234567
+# discord_invite https://discord.gg/AbCd high hxxps://discord[.]gg/AbCd
+# web https://example.com medium ｅｘａｍｐｌｅ．ｃｏｍ
+
+tl.app_link("https://chat.whatsapp.com/AbC").handle_or_code   # 'AbC'
+tl.findings("Fixed in main.rs, see report.pdf (v1.2.3), e.g. at 3.14")  # []
+```
+
+| Field | What it holds |
+|---|---|
+| `kind` | Always `FindingKind.LINK`. |
+| `label` | The app and what the link does there, such as `whatsapp_invite`, `telegram_bot`, `discord_invite`, `signal_message`; `web` for any other website. Forms: `invite`, `profile`, `message`, `bot`, `web`. |
+| `value` | The link as a normal absolute URL, however it was written. |
+| `span` | Where it sits: `span.start`/`span.end` in code points (`text[span.start:span.end]`), plus UTF-8 and UTF-16 offsets. |
+| `confidence` | How sure the scanner is that this is a link: `HIGH`, `MEDIUM` or `LOW`. |
+| `reasons` | How it was written: `plain`, `no_scheme`, `defanged` (`hxxp`, `[.]`), `spaced`, `dot_as_word`, `dot_lookalike`, `fullwidth`, `invisible_characters`; what stands out: `shortener`, `punycode_host`, `ip_host`, `credentials_in_url`; why it may not be a link: `uncommon_tld`, `product_name`, `code_name`, `missing_space`; `mention`, `behind_text`, `label_mismatch`. |
+
+Apps: WhatsApp, Telegram, Discord, Signal, LINE, Messenger, Instagram,
+WeChat, Snapchat, Viber, Skype, Zoom, Google Meet, Microsoft Teams, Slack,
+KakaoTalk, Threema, QQ and VK (`tl.apps()`).
+
+| Function | What it returns |
+|---|---|
+| `findings(text)` | Every link as a `Finding`, default options. |
+| `findings_with(text, options)` | The same, read as `FindOptions` say. |
+| `findings_markdown(text, options=FindOptions())` | Also the targets of `[words](url)` and `![alt](url)`, spanning the whole construct, with `behind_text` and, when the words read as another link, `label_mismatch`. |
+| `findings_html(text, options=FindOptions())` | Also the `href` of each `<a>`, the same way. A reader for message markup, not an HTML parser. |
+| `app_links(text)`, `app_links_with(text, options)` | The same links as `AppLink`: `app`, `form`, `url`, `host`, `handle_or_code`, `telegram`, `span`, `confidence`, `reasons`, `label`. |
+| `app_link(url)` | What one URL leads to, as an `AppLink`. |
+| `is_deceptive(label_text, url)` | True when the words shown read as a different link than the target. |
+
+### Options
+
+`FindOptions` is frozen; each method returns a new one:
+
+```python
+options = (
+    tl.FindOptions()
+    .allow("myapp.example")              # your own hosts and their subdomains; "t.me" covers telegram.me too
+    .min_confidence(tl.Confidence.MEDIUM)  # default LOW reports everything
+    .mentions(True)                      # @usernames as Telegram links (off by default)
+)
+tl.findings_with("see help.myapp.example/faq", options)   # []
+```
+
+`.plain(False)`, `.schemeless(False)` and `.disguised(False)` leave out links
+written in full, without a scheme, or disguised.
+
+### Limits of findings
+
+- Plain text: the work grows in step with the length of the text, whatever
+  it holds (no regular expression runs on it). Markdown targets and HTML
+  tags are read up to 2,048 bytes, titles up to 512, the words of an `<a>`
+  up to 4,096; a host name longer than 253 bytes is not looked up.
+- A bare name counts when it ends in a real top-level domain and the rules in
+  "What counts as a link" of the Rust crate's README hold; honest text that
+  ends like a domain ("yes.no", "main.rs") is reported at `LOW` or not at all.
+- Letters are compared with Python's own Unicode tables (`unicodedata`), so
+  a character newer than your Python's Unicode version may be read
+  differently from the Rust crate.
 
 ## In a Telegram bot
 
@@ -123,10 +200,12 @@ a message `/start@my_bot site`, so the bot learns where the add came from.
 - This library: adds buttons, spaced-out links, link kinds, deceptive
   labels and the add-to-group builder, with no dependencies.
 
-## TLD data
+## Data files
 
 `src/targa_links/tlds.json` is IANA's list of top-level domains
-(`python scripts/update_tlds.py` refreshes it). Link formats follow
+(`python scripts/update_tlds.py` refreshes it). `apps.json` (link shapes per
+app) and `hosts.json` (link shorteners and the top-level domains read with
+more or less caution) are the Rust crate's data files, copied unchanged. Link formats follow
 Telegram's [deep link documentation](https://core.telegram.org/api/links).
 
 ## Development

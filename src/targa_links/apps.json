@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "app": "telegram",
+      "name": "Telegram",
+      "builtin": true,
+      "hosts": ["t.me", "telegram.me", "telegram.dog"],
+      "schemes": ["tg"]
+    },
+    {
+      "app": "whatsapp",
+      "name": "WhatsApp",
+      "links": [
+        { "form": "invite", "match": "chat.whatsapp.com/invite/{code}" },
+        { "form": "invite", "match": "chat.whatsapp.com/{code}" },
+        { "form": "invite", "match": "whatsapp.com/channel/{code}" },
+        { "form": "message", "match": "wa.me/message/{code}" },
+        { "form": "profile", "match": "wa.me/qr/{code}" },
+        { "form": "web", "match": "wa.me/c/**" },
+        { "form": "web", "match": "wa.me/p/**" },
+        { "form": "message", "match": "wa.me/{handle}" },
+        { "form": "message", "match": "wa.link/{code}" },
+        { "form": "message", "match": "*.whatsapp.com/send?phone={handle}" },
+        { "form": "message", "match": "whatsapp://send?phone={handle}" },
+        { "form": "invite", "match": "whatsapp://chat?code={code}" },
+        { "form": "web", "match": "whatsapp://**" },
+        { "form": "web", "match": "wa.me/**" },
+        { "form": "web", "match": "*.whatsapp.com/**" }
+      ]
+    },
+    {
+      "app": "discord",
+      "name": "Discord",
+      "links": [
+        { "form": "invite", "match": "discord.gg/{code}" },
+        { "form": "invite", "match": "discord.com/invite/{code}" },
+        { "form": "invite", "match": "discordapp.com/invite/{code}" },
+        { "form": "invite", "match": "dsc.gg/{code}" },
+        { "form": "profile", "match": "discord.com/users/{handle}" },
+        { "form": "profile", "match": "discordapp.com/users/{handle}" },
+        { "form": "web", "match": "discord.gg/**" },
+        { "form": "web", "match": "*.discord.com/**" },
+        { "form": "web", "match": "*.discordapp.com/**" }
+      ]
+    },
+    {
+      "app": "signal",
+      "name": "Signal",
+      "links": [
+        { "form": "message", "match": "signal.me/#p/{handle}" },
+        { "form": "message", "match": "signal.me/#eu/{code}" },
+        { "form": "invite", "match": "signal.group/#{code}" },
+        { "form": "message", "match": "sgnl://signal.me/#p/{handle}" },
+        { "form": "message", "match": "sgnl://signal.me/#eu/{code}" },
+        { "form": "invite", "match": "sgnl://signal.group/#{code}" },
+        { "form": "web", "match": "sgnl://**" },
+        { "form": "web", "match": "signal.me/**" },
+        { "form": "web", "match": "signal.group/**" }
+      ]
+    },
+    {
+      "app": "line",
+      "name": "LINE",
+      "links": [
+        { "form": "profile", "match": "line.me/ti/p/{handle}" },
+        { "form": "profile", "match": "line.me/R/ti/p/{handle}" },
+        { "form": "invite", "match": "line.me/ti/g/{code}" },
+        { "form": "invite", "match": "line.me/R/ti/g/{code}" },
+        { "form": "invite", "match": "line.me/ti/g2/{code}" },
+        { "form": "invite", "match": "line.me/R/ti/g2/{code}" },
+        { "form": "message", "match": "line.me/R/oaMessage/{handle}/**" },
+        { "form": "profile", "match": "lin.ee/{code}" },
+        { "form": "profile", "match": "page.line.me/{handle}" },
+        { "form": "profile", "match": "line://ti/p/{handle}" },
+        { "form": "invite", "match": "line://ti/g/{code}" },
+        { "form": "web", "match": "line://**" },
+        { "form": "web", "match": "*.line.me/**" },
+        { "form": "web", "match": "lin.ee/**" }
+      ]
+    },
+    {
+      "app": "messenger",
+      "name": "Messenger",
+      "links": [
+        { "form": "invite", "match": "m.me/j/{code}" },
+        { "form": "message", "match": "m.me/{handle}" },
+        { "form": "message", "match": "messenger.com/t/{handle}" },
+        { "form": "message", "match": "fb-messenger://user-thread/{handle}" },
+        { "form": "web", "match": "fb-messenger://**" },
+        { "form": "web", "match": "m.me/**" },
+        { "form": "web", "match": "*.messenger.com/**" }
+      ]
+    },
+    {
+      "app": "instagram",
+      "name": "Instagram",
+      "links": [
+        { "form": "message", "match": "ig.me/m/{handle}" },
+        { "form": "invite", "match": "ig.me/j/{code}" },
+        { "form": "profile", "match": "instagram.com/_u/{handle}" },
+        {
+          "form": "profile",
+          "match": "instagram.com/{handle}",
+          "not": ["p", "reel", "reels", "tv", "explore", "stories", "direct", "accounts", "about", "legal", "developer", "web", "api", "challenge", "emails", "directory", "download"]
+        },
+        { "form": "profile", "match": "instagram://user?username={handle}" },
+        { "form": "web", "match": "instagram://**" },
+        { "form": "web", "match": "ig.me/**" },
+        { "form": "web", "match": "*.instagram.com/**" }
+      ]
+    },
+    {
+      "app": "wechat",
+      "name": "WeChat",
+      "links": [
+        { "form": "message", "match": "weixin://dl/chat?{handle}" },
+        { "form": "profile", "match": "weixin://contacts/profile/{handle}" },
+        { "form": "web", "match": "weixin://**" },
+        { "form": "web", "match": "wechat://**" },
+        { "form": "profile", "match": "u.wechat.com/{code}" },
+        { "form": "profile", "match": "weixin.qq.com/r/{code}" },
+        { "form": "invite", "match": "weixin.qq.com/g/{code}" },
+        { "form": "web", "match": "*.wechat.com/**" },
+        { "form": "web", "match": "*.weixin.qq.com/**" }
+      ]
+    },
+    {
+      "app": "snapchat",
+      "name": "Snapchat",
+      "links": [
+        { "form": "profile", "match": "snapchat.com/add/{handle}" },
+        { "form": "profile", "match": "t.snapchat.com/{code}" },
+        { "form": "profile", "match": "snapchat://add/{handle}" },
+        { "form": "web", "match": "snapchat://**" },
+        { "form": "web", "match": "*.snapchat.com/**" }
+      ]
+    },
+    {
+      "app": "viber",
+      "name": "Viber",
+      "links": [
+        { "form": "message", "match": "viber://chat?number={handle}" },
+        { "form": "profile", "match": "viber://add?number={handle}" },
+        { "form": "profile", "match": "viber://contact?number={handle}" },
+        { "form": "bot", "match": "viber://pa?chatURI={handle}" },
+        { "form": "web", "match": "viber://**" },
+        { "form": "invite", "match": "invite.viber.com?g2={code}" },
+        { "form": "invite", "match": "invite.viber.com?g={code}" },
+        { "form": "invite", "match": "vb.me/{code}" },
+        { "form": "web", "match": "vb.me/**" },
+        { "form": "web", "match": "*.viber.com/**" }
+      ]
+    },
+    {
+      "app": "skype",
+      "name": "Skype",
+      "links": [
+        { "form": "profile", "match": "join.skype.com/invite/{code}" },
+        { "form": "invite", "match": "join.skype.com/{code}" },
+        { "form": "message", "match": "skype:{handle}" },
+        { "form": "web", "match": "*.skype.com/**" }
+      ]
+    },
+    {
+      "app": "zoom",
+      "name": "Zoom",
+      "links": [
+        { "form": "invite", "match": "*.zoom.us/j/{code}" },
+        { "form": "invite", "match": "*.zoom.us/s/{code}" },
+        { "form": "invite", "match": "*.zoom.us/w/{code}" },
+        { "form": "invite", "match": "*.zoom.us/my/{handle}" },
+        { "form": "invite", "match": "zoommtg://zoom.us/join?confno={code}" },
+        { "form": "web", "match": "zoommtg://**" },
+        { "form": "web", "match": "*.zoom.us/**" }
+      ]
+    },
+    {
+      "app": "meet",
+      "name": "Google Meet",
+      "links": [
+        { "form": "invite", "match": "meet.google.com/lookup/{code}" },
+        { "form": "invite", "match": "meet.google.com/{code}", "not": ["new", "landing", "about", "calling"] },
+        { "form": "web", "match": "meet.google.com/**" }
+      ]
+    },
+    {
+      "app": "teams",
+      "name": "Microsoft Teams",
+      "links": [
+        { "form": "invite", "match": "teams.microsoft.com/l/meetup-join/**" },
+        { "form": "invite", "match": "teams.live.com/meet/{code}" },
+        { "form": "invite", "match": "teams.live.com/l/invite/{code}" },
+        { "form": "web", "match": "teams.microsoft.com/**" },
+        { "form": "web", "match": "teams.live.com/**" }
+      ]
+    },
+    {
+      "app": "slack",
+      "name": "Slack",
+      "links": [
+        { "form": "invite", "match": "join.slack.com/t/{handle}/shared_invite/{code}" },
+        { "form": "web", "match": "*.slack.com/**" }
+      ]
+    },
+    {
+      "app": "kakaotalk",
+      "name": "KakaoTalk",
+      "links": [
+        { "form": "invite", "match": "open.kakao.com/o/{code}" },
+        { "form": "profile", "match": "open.kakao.com/me/{handle}" },
+        { "form": "message", "match": "pf.kakao.com/{handle}/chat" },
+        { "form": "profile", "match": "pf.kakao.com/{handle}" },
+        { "form": "web", "match": "open.kakao.com/**" },
+        { "form": "web", "match": "pf.kakao.com/**" }
+      ]
+    },
+    {
+      "app": "threema",
+      "name": "Threema",
+      "links": [
+        { "form": "message", "match": "threema.id/{handle}" },
+        { "form": "web", "match": "threema.id/**" }
+      ]
+    },
+    {
+      "app": "qq",
+      "name": "QQ",
+      "links": [
+        { "form": "message", "match": "wpa.qq.com/msgrd?uin={handle}" },
+        { "form": "web", "match": "wpa.qq.com/**" }
+      ]
+    },
+    {
+      "app": "vk",
+      "name": "VK",
+      "links": [
+        { "form": "invite", "match": "vk.me/join/{code}" },
+        { "form": "message", "match": "vk.me/{handle}" },
+        { "form": "web", "match": "vk.me/**" }
+      ]
+    }
+  ]
+}

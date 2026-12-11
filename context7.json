@@ -1,15 +1,25 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "targa-links",
-  "description": "Find every link in a Telegram message in Python, including hidden ones (text_link entities, inline buttons, spaced-out t.me links), classify invite/bot/mini app/username/web links, and build add-to-group links.",
+  "description": "Find every link in a Telegram message in Python, including hidden ones (text_link entities, inline buttons, spaced-out t.me links), classify invite/bot/mini app/username/web links, and build add-to-group links; find every link in plain text from any platform, disguised or not, as a targa_finding.Finding labelled with the app it leads to.",
   "folders": [],
-  "excludeFolders": ["tests", "scripts"],
-  "excludeFiles": ["src/targa_links/tlds.json"],
+  "excludeFolders": [
+    "tests",
+    "scripts"
+  ],
+  "excludeFiles": [
+    "src/targa_links/tlds.json",
+    "src/targa_links/apps.json",
+    "src/targa_links/hosts.json"
+  ],
   "rules": [
     "Import as `import targa_links as tl`.",
     "Pass the whole message to tl.extract(message), not message.text: hidden links and buttons live outside the text.",
     "tl.extract accepts Bot API dicts and aiogram or python-telegram-bot Message objects directly.",
     "Use link.kind for what a link is and link.source for where it was found; link.deceptive flags words that read as a different link.",
-    "tl.add_to_group_link takes right names from tl.ADMIN_RIGHTS (Telegram's names, e.g. restrict_members, not ban_users)."
+    "tl.add_to_group_link takes right names from tl.ADMIN_RIGHTS (Telegram's names, e.g. restrict_members, not ban_users).",
+    "For plain text from any platform use tl.findings(text) or tl.findings_with(text, tl.FindOptions()...); findings are targa_finding.Finding objects with label such as whatsapp_invite and value the absolute URL.",
+    "tl.FindOptions is frozen: chain .allow(host), .mentions(True), .min_confidence(tl.Confidence.MEDIUM); each returns a new FindOptions.",
+    "Finding.span.start and .end are code points: text[span.start:span.end] is what was written."
   ]
 }

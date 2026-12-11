@@ -14,12 +14,36 @@ import json
 import re
 import unicodedata
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from importlib import resources
 from typing import Any
 
+from targa_finding import Confidence, Finding, Reason, Span
+from targa_finding import Kind as FindingKind
+
+from . import _apps, _find, _markup
+from . import _parse as _p
+from ._apps import FORMS, AppLink, app_link
+
 __all__ = [
+    "AppLink",
+    "Confidence",
+    "FindOptions",
+    "Finding",
+    "FindingKind",
+    "FORMS",
+    "Reason",
+    "Span",
+    "app_link",
+    "app_links",
+    "app_links_with",
+    "apps",
+    "findings",
+    "findings_html",
+    "findings_markdown",
+    "findings_with",
+    "is_deceptive",
     "Link",
     "KINDS",
     "SOURCES",
@@ -30,7 +54,7 @@ __all__ = [
     "add_to_group_link",
 ]
 
-__version__ = "0.1.2"
+__version__ = "0.2.0"
 
 KINDS = ("invite", "folder", "bot", "mini_app", "username", "user", "message", "phone", "proxy", "telegram", "web")
 """What a link points to. See :func:`classify`."""
@@ -553,3 +577,269 @@ def add_to_group_link(
     if wanted:
         query += "&admin=" + "+".join(wanted)
     return f"https://t.me/{name}?{query}"
+
+
+# --- findings: links on any platform --------------------------------------------
+
+
+def apps() -> list[str]:
+    """The apps whose links are labelled, as their names appear in labels."""
+    return list(_apps.rules().apps)
+
+
+def is_deceptive(label_text: str, url: str) -> bool:
+    """Do the words shown for a link read as a different link than the one they lead to?
+
+    True when ``label_text`` itself shows one or more links and none of them
+    has the host of ``url`` (and, for Telegram links, the account). Words that
+    show no link are never deceptive.
+    """
+    target = _p.classify(_p.absolute(url))
+    shown = _p.visible_links(label_text, _apps.is_tld)
+
+    def key(t: _p.Target) -> tuple[str, str]:
+        host = t.host[4:] if t.host.startswith("www.") else t.host
+        return host, _p.ascii_lower(t.username or "")
+
+    wanted = key(target)
+    return bool(shown) and all(key(t) != wanted for _, t in shown)
+
+
+@dataclass(frozen=True)
+class FindOptions:
+    """How :func:`findings_with`, :func:`app_links_with`,
+    :func:`findings_markdown` and :func:`findings_html` read a text.
+
+    ``allow``: hosts that are the platform's own and are never reported; an
+    entry covers the host and every subdomain ("t.me" also covers
+    "telegram.me" and "telegram.dog"). ``plain``: report links written in
+    full, with a scheme. ``schemeless``: report links written without one.
+    ``disguised``: report defanged, spaced-out, "dot", dot look-alike,
+    fullwidth and invisible-character links. ``mentions``: report @usernames
+    as links to Telegram accounts (off by default: on other platforms an
+    @name is not a Telegram link). ``min_confidence``: leave out links below it.
+
+    The methods return a new FindOptions, as the Rust builder does:
+    ``FindOptions().allow("example.com").min_confidence(Confidence.MEDIUM)``.
+    """
+
+    allow_hosts: tuple[str, ...] = ()
+    plain_links: bool = True
+    schemeless_links: bool = True
+    disguised_links: bool = True
+    mention_links: bool = False
+    lowest: Confidence = Confidence.LOW
+
+    def allow(self, host: str) -> FindOptions:
+        """Adds a host to the allow list. Case and a leading "*." or "." do not matter."""
+        return replace(self, allow_hosts=self.allow_hosts + (host,))
+
+    def plain(self, on: bool) -> FindOptions:
+        """Turns links written in full, with a scheme, on or off."""
+        return replace(self, plain_links=on)
+
+    def schemeless(self, on: bool) -> FindOptions:
+        """Turns links written without a scheme on or off."""
+        return replace(self, schemeless_links=on)
+
+    def disguised(self, on: bool) -> FindOptions:
+        """Turns disguised links on or off."""
+        return replace(self, disguised_links=on)
+
+    def mentions(self, on: bool) -> FindOptions:
+        """Turns @mentions, read as Telegram links, on or off."""
+        return replace(self, mention_links=on)
+
+    def min_confidence(self, lowest: Confidence) -> FindOptions:
+        """Sets the lowest confidence reported."""
+        return replace(self, lowest=Confidence(lowest))
+
+    def _allows(self, host: str) -> bool:
+        for entry in self.allow_hosts:
+            entry = _p.strip_space(entry)
+            while entry.startswith("*."):
+                entry = entry[2:]
+            entry = entry.strip(".")
+            if not entry or len(host) < len(entry):
+                continue
+            tail = host[len(host) - len(entry) :]
+            if _p.eq_ignore_ascii_case(tail, entry) and (
+                len(host) == len(entry) or host[: len(host) - len(entry)].endswith(".")
+            ):
+                return True
+        return False
+
+    def _wants(self, flags: int) -> bool:
+        if flags & _find.DISGUISES:
+            return self.disguised_links
+        if flags & _find.SCHEME:
+            return self.plain_links
+        return self.schemeless_links
+
+
+_WRITTEN = (
+    (_find.DEFANGED, "defanged",
+     'The link is written with brackets around a dot or with "hxxp", so apps do not make it clickable.'),
+    (_find.SPACED, "spaced", "The link is broken up with spaces, so apps do not make it clickable."),
+    (_find.DOT_WORD, "dot_as_word", 'The dot of the link is written as the word "dot".'),
+    (_find.DOT_LOOKALIKE, "dot_lookalike", "A character that looks like a dot stands in for the dot of the link."),
+    (_find.FULLWIDTH, "fullwidth", "The link is written with fullwidth or other compatibility characters."),
+    (_find.INVISIBLE, "invisible_characters", "Invisible characters are placed inside the link."),
+    (_find.UNCOMMON_TLD, "uncommon_tld",
+     "The name ends like a domain, but the ending is also an ordinary word or file type, so this may not be a link."),
+    (_find.MISSING_SPACE, "missing_space",
+     "This reads like two sentences with the space after the full stop left out, so it may not be a link."),
+    (_find.CODE_NAME, "code_name",
+     'The name starts the way a property is read in code ("self.", "s."), so it may not be a link.'),
+    (_find.PRODUCT_NAME, "product_name",
+     "The name is also the name of a well-known product, so this may not be a link."),
+)  # fmt: skip
+
+
+def _written(flags: int) -> list[Reason]:
+    reasons = []
+    if not flags & _find.SCHEME:
+        reasons.append(Reason("no_scheme", 'The link is written without "http://" or "https://".'))
+    elif not flags & _find.DISGUISES:
+        reasons.append(Reason("plain", "The link is written in full, with its scheme."))
+    for flag, code, detail in _WRITTEN:
+        if flags & flag:
+            reasons.append(Reason(code, detail))
+    return reasons
+
+
+def _opened_host(link: AppLink) -> str:
+    sp = _p.split(link.url)
+    return sp.host if sp is not None else ""
+
+
+def _found_link(text: str, hit: _find.Hit, options: FindOptions) -> AppLink | None:
+    if not options._wants(hit.flags) or hit.confidence < options.lowest:
+        return None
+    link = app_link(hit.url)
+    if options._allows(_opened_host(link)) or options._allows(link.host):
+        return None
+    reasons = tuple(_written(hit.flags)) + link.reasons
+    return replace(link, span=Span.of(text, hit.start, hit.end), confidence=hit.confidence, reasons=reasons)
+
+
+_DEFAULT = FindOptions()
+
+
+def app_links(text: str) -> list[AppLink]:
+    """Every link in ``text``, each with the app it leads to, where it sits
+    and how it was written. :func:`app_links_with` with the default options."""
+    return app_links_with(text, _DEFAULT)
+
+
+def app_links_with(text: str, options: FindOptions) -> list[AppLink]:
+    """Every link in ``text`` as an :class:`AppLink`, read as ``options`` say,
+    in the order they stand in the text."""
+    links = [
+        link
+        for link in (_found_link(text, hit, options) for hit in _find.scan(text, _apps.rules()))
+        if link is not None
+    ]
+    if options.mention_links and options.lowest <= Confidence.MEDIUM and not options._allows("t.me"):
+        taken = [link.span for link in links if link.span is not None]
+        t = 0
+        extra = []
+        for start, name in _p.mentions(text):
+            s, e = start - 1, start + len(name)
+            while t < len(taken) and taken[t].end <= s:
+                t += 1
+            if t < len(taken) and taken[t].start < e:
+                continue  # Inside a link already found.
+            link = app_link(f"https://t.me/{name}")
+            extra.append(
+                replace(
+                    link,
+                    span=Span.of(text, s, e),
+                    confidence=Confidence.MEDIUM,
+                    reasons=(Reason("mention", "An @username, which Telegram opens as a link."),),
+                )
+            )
+        links.extend(extra)
+        links.sort(key=lambda link: link.span.start if link.span is not None else -1)
+    return links
+
+
+def findings(text: str) -> list[Finding]:
+    """Every link in ``text``, as the :class:`~targa_finding.Finding` the
+    Targa tools share. :func:`findings_with` with the default options.
+
+    One finding per link, in order: ``kind`` is ``FindingKind.LINK``;
+    ``label`` says which app the link leads to and what it does there
+    ("whatsapp_invite", "telegram_bot", ...) or "web"; ``value`` is the link
+    as a normal absolute URL; ``span`` is where it sits (code points);
+    ``confidence`` says how sure the scanner is that this is a link;
+    ``reasons`` say how it was written and what stands out about it.
+    """
+    return findings_with(text, _DEFAULT)
+
+
+def findings_with(text: str, options: FindOptions) -> list[Finding]:
+    """Every link in ``text`` as a Finding, read as ``options`` say."""
+    return [link.to_finding() for link in app_links_with(text, options)]
+
+
+def _marked_findings(text: str, marked: list[_markup.Marked], options: FindOptions) -> list[Finding]:
+    rules = _apps.rules()
+    # Code point index of each byte offset that starts a character.
+    to_char: dict[int, int] = {}
+    if marked:
+        b = 0
+        for i, c in enumerate(text):
+            to_char[b] = i
+            b += _p.utf8_len(c)
+        to_char[b] = len(text)
+    rest: list[str] = []
+    copied = 0
+    found: list[Finding] = []
+    for link in marked:
+        start, end = to_char[link.start], to_char[link.end]
+        rest.append(text[copied:start])
+        rest.append(" " * (end - start))
+        copied = end
+        hits = _find.scan(link.target, rules)
+        if not hits or hits[0].start != 0:
+            continue
+        target = _found_link(link.target, hits[0], options)
+        if target is None:
+            continue
+        reasons = list(target.reasons)
+        if link.label is not None:
+            reasons.append(Reason("behind_text", "The link is behind other words or an image."))
+            if is_deceptive(link.label, target.url):
+                reasons.append(
+                    Reason(
+                        "label_mismatch",
+                        "The words shown read as a different link than the one they lead to.",
+                    )
+                )
+        target = replace(
+            target, span=Span.of(text, start, end), confidence=Confidence.HIGH, reasons=tuple(reasons)
+        )
+        found.append(target.to_finding())
+    rest.append(text[copied:])
+    found.extend(findings_with("".join(rest), options))
+    found.sort(key=lambda f: f.span.start if f.span is not None else -1)
+    return found
+
+
+def findings_markdown(text: str, options: FindOptions = _DEFAULT) -> list[Finding]:
+    """Every link in Markdown ``text``: the targets of ``[words](url)`` and
+    ``![alt](url)``, and the links written in the rest of the text.
+
+    A link behind words spans the whole ``[words](url)``, has high confidence
+    and the reason ``behind_text``; when the words read as a different link
+    it also has ``label_mismatch``.
+    """
+    return _marked_findings(text, _markup.markdown(text.encode("utf-8", "surrogatepass")), options)
+
+
+def findings_html(text: str, options: FindOptions = _DEFAULT) -> list[Finding]:
+    """Every link in HTML ``text``: the ``href`` of each ``<a>``, and the links
+    written in the rest of the text. Character references are read. A reader
+    for message markup, not an HTML parser."""
+    return _marked_findings(text, _markup.html(text.encode("utf-8", "surrogatepass")), options)
