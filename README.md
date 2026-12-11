@@ -1,7 +1,7 @@
 # targa-links
 
-[![Tests](https://github.com/targaxyz/targa-links/actions/workflows/test.yml/badge.svg)](https://github.com/targaxyz/targa-links/actions/workflows/test.yml)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/targaxyz/targa-links)
+[![Tests](https://github.com/targaxyz/targa-links-py/actions/workflows/test.yml/badge.svg)](https://github.com/targaxyz/targa-links-py/actions/workflows/test.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/targaxyz/targa-links-py)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Find every link in a Telegram message, including the hidden ones, in Python.
