@@ -68,11 +68,11 @@ def test_unicode_domain():
 
 @pytest.mark.parametrize(
     "text",
-    ["t . me/scam_bot", "t[.]me/scam_bot", "t(.)me/scam_bot", "t dot me/scam_bot", "t​.me/scam_bot", "t․me / scam_bot", "TELEGRAM . ME/scam_bot"],
+    ["t . me/scam_demo_bot", "t[.]me/scam_demo_bot", "t(.)me/scam_demo_bot", "t dot me/scam_demo_bot", "t​.me/scam_demo_bot", "t․me / scam_demo_bot", "TELEGRAM . ME/scam_demo_bot"],
 )
 def test_spaced_telegram_links(text):
     links = tl.find_links(text)
-    assert [(link.url, link.source, link.kind) for link in links] == [("https://t.me/scam_bot", "spaced", "bot")]
+    assert [(link.url, link.source, link.kind) for link in links] == [("https://t.me/scam_demo_bot", "spaced", "bot")]
 
 
 def test_spaced_invite():
@@ -87,17 +87,17 @@ def test_mentions():
 
 
 def test_extract_every_source():
-    text = "Free gift t . me/+Secret, details here, write @gift_bot or visit example.org"
+    text = "Free gift t . me/+Secret, details here, write @gift_demo_bot or visit example.org"
     message = {
         "text": text,
         "entities": [
             {"type": "text_link", "offset": text.index("details"), "length": 7, "url": "https://evil.example/p"},
-            {"type": "mention", "offset": text.index("@gift_bot"), "length": 9},
+            {"type": "mention", "offset": text.index("@gift_demo_bot"), "length": 14},
             {"type": "url", "offset": text.index("example.org"), "length": 11},
         ],
         "reply_markup": {
             "inline_keyboard": [
-                [{"text": "Claim", "url": "https://t.me/claim_bot?start=x"}],
+                [{"text": "Claim", "url": "https://t.me/claim_demo_bot?start=x"}],
                 [{"text": "Open", "web_app": {"url": "https://app.example"}}, {"text": "Log in", "login_url": {"url": "https://login.example"}}],
                 [{"text": "Callback", "callback_data": "x"}],
             ]
@@ -108,8 +108,8 @@ def test_extract_every_source():
         ("text", "web", "https://example.org", None),
         ("spaced", "invite", "https://t.me/+Secret", None),
         ("hidden", "web", "https://evil.example/p", "details"),
-        ("mention", "bot", "https://t.me/gift_bot", None),
-        ("button", "bot", "https://t.me/claim_bot?start=x", "Claim"),
+        ("mention", "bot", "https://t.me/gift_demo_bot", None),
+        ("button", "bot", "https://t.me/claim_demo_bot?start=x", "Claim"),
         ("button", "mini_app", "https://app.example", "Open"),
         ("button", "web", "https://login.example", "Log in"),
     ]
@@ -216,9 +216,9 @@ def test_admin_rights_are_unique():
 @pytest.mark.parametrize(
     "url, kind, host",
     [
-        # Browsers read "\" as "/" in http(s) URLs: this opens evil.com.
-        ("https://evil.com\\@t.me/durov", "web", "evil.com"),
-        ("https://evil.com\\t.me/durov", "web", "evil.com"),
+        # Browsers read "\" as "/" in http(s) URLs: this opens evil.example.
+        ("https://evil.example\\@t.me/durov", "web", "evil.example"),
+        ("https://evil.example\\t.me/durov", "web", "evil.example"),
         # Hosts as a browser opens them: percent-decoded, fullwidth folded.
         ("https://t%2Eme/+AbCdEf", "invite", "t.me"),
         ("https://ｔ.ｍｅ/+AbCdEf", "invite", "t.me"),
@@ -229,7 +229,7 @@ def test_admin_rights_are_unique():
         ("https:/t.me/+AbCdEf", "invite", "t.me"),
         ("https:\\\\t.me/+AbCdEf", "invite", "t.me"),
         # A backslash in the query is not a separator.
-        ("https://evil.com/?x=\\@t.me", "web", "evil.com"),
+        ("https://evil.example/?x=\\@t.me", "web", "evil.example"),
         # Code points host parsing ignores, raw or percent-encoded.
         ("https://t\u00ad.me/+AbCdEf", "invite", "t.me"),
         ("https://t\u200b.me/durov", "username", "t.me"),
@@ -254,7 +254,7 @@ def test_hosts_read_as_a_browser_does(url, kind, host):
 
 
 def test_backslash_link_with_telegram_label_is_deceptive():
-    message = {"text": "hi", "reply_markup": {"inline_keyboard": [[{"text": "t.me/durov", "url": "https://evil.com\\@t.me/durov"}]]}}
+    message = {"text": "hi", "reply_markup": {"inline_keyboard": [[{"text": "t.me/durov", "url": "https://evil.example\\@t.me/durov"}]]}}
     (link,) = tl.extract(message)
     assert link.deceptive
 
@@ -266,8 +266,8 @@ def test_only_ascii_letters_count_as_ascii(text):
 
 
 def test_spaced_links_any_case():
-    urls = [link.url for link in tl.find_links("T DOT ME/scam_bot and Telegram . Dog/other_bot")]
-    assert urls == ["https://t.me/scam_bot", "https://t.me/other_bot"]
+    urls = [link.url for link in tl.find_links("T DOT ME/scam_demo_bot and Telegram . Dog/other_bot")]
+    assert urls == ["https://t.me/scam_demo_bot", "https://t.me/other_bot"]
 
 
 @pytest.mark.parametrize(

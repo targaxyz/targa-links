@@ -43,13 +43,13 @@ import targa_links as tl
 message = {  # a Bot API Message; aiogram and python-telegram-bot objects work too
     "text": "Free gift: t . me/+Secret, details here",
     "entities": [{"type": "text_link", "offset": 27, "length": 7, "url": "https://evil.example"}],
-    "reply_markup": {"inline_keyboard": [[{"text": "Claim", "url": "https://t.me/claim_bot?start=x"}]]},
+    "reply_markup": {"inline_keyboard": [[{"text": "Claim", "url": "https://t.me/claim_demo_bot?start=x"}]]},
 }
 for link in tl.extract(message):
     print(link.source, link.kind, link.url)
 # spaced invite https://t.me/+Secret
 # hidden web https://evil.example
-# button bot https://t.me/claim_bot?start=x
+# button bot https://t.me/claim_demo_bot?start=x
 
 tl.classify("t.me/addlist/abc")   # 'folder'
 tl.add_to_group_link("my_bot", rights=["delete_messages", "restrict_members"], source="site")
